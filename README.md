@@ -26,17 +26,25 @@ css/styles.css         Única hoja de estilos (incluye la hoja de impresión)
 js/main.js             Menú, índice, simulador, DAFO/CAME, formulario, animaciones
 
 assets/img/
-  aeroclid-logo.png    Logotipo optimizado para web (820 px)
-  favicon.png          Icono de pestaña (96 px)
-  og-aeroclid.png      Imagen para redes sociales (1200 × 630)
+  aeroclid-logo.png      Logotipo para web (820 px)
+  aeroclid-logo-640.png  Versión para la imagen grande de portada
+  aeroclid-logo-320.png  Versión para pantallas de alta densidad
+  aeroclid-logo-160.png  Versión para cabecera y pie
+  favicon.png            Icono de pestaña (96 px)
+  og-aeroclid.png        Imagen para redes sociales (1200 × 630)
 
+robots.txt                     Indicaciones para los buscadores
+sitemap.xml                     Mapa del sitio
 AEROCLID_LOGO.png              Logotipo original a máxima resolución (1965 × 1407)
-PROMPT_WEB_AERO-CLID.md        Encargo del que nace esta web
-INFORME_AERO-CLID_sin_contacto.md   Informe de apoyo del proyecto
 ```
 
-Las tres imágenes de `assets/img/` se han generado a partir de `AEROCLID_LOGO.png`.
-**El original no se ha modificado ni se ha borrado nada del repositorio.**
+Las imágenes de `assets/img/` se han generado a partir de `AEROCLID_LOGO.png`.
+**El original no se ha modificado ni se ha borrado ningún archivo.**
+
+Los documentos internos del proyecto (`PROMPT_WEB_AERO-CLID.md` e
+`INFORME_AERO-CLID_sin_contacto.md`) están en el disco local pero **no se versionan**:
+`.gitignore` los excluye para que no se publiquen en GitHub Pages. Ten en cuenta que
+siguen siendo recuperables de los commits anteriores mientras el repositorio sea público.
 
 ### Requisitos técnicos
 
