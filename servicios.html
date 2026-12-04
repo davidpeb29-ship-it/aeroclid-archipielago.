@@ -8,18 +8,20 @@
 <meta name="author" content="Aero-CLID Archipiélago S.L. (proyecto académico)">
 <meta name="theme-color" content="#0B2545">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./servicios.html">
 
+<meta property="og:url" content="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./servicios.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Aero-CLID Archipiélago S.L.">
 <meta property="og:title" content="Servicios · Aero-CLID Archipiélago S.L.">
 <meta property="og:description" content="Fase 1: vigilancia aérea preventiva, inspección térmica radiométrica de hotspots, cartografía GIS y fajas de seguridad. Fase 2 de I+D en investigación. Flota, normativa AESA y seguridad.">
-<meta property="og:image" content="assets/img/og-aeroclid.png">
+<meta property="og:image" content="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./assets/img/og-aeroclid.png">
 <meta property="og:image:alt" content="Logotipo de Aero-CLID Archipiélago sobre fondo blanco">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Servicios · Aero-CLID Archipiélago S.L.">
 <meta name="twitter:description" content="Fase 1: vigilancia aérea preventiva, inspección térmica radiométrica de hotspots, cartografía GIS y fajas de seguridad. Fase 2 de I+D en investigación. Flota, normativa AESA y seguridad.">
-<meta name="twitter:image" content="assets/img/og-aeroclid.png">
+<meta name="twitter:image" content="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./assets/img/og-aeroclid.png">
 
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
@@ -33,7 +35,9 @@
   <header class="cabecera">
     <div class="contenedor cabecera__barra">
       <a class="marca" href="index.html">
-        <img class="marca__logo" src="assets/img/aeroclid-logo.png"
+        <img class="marca__logo" src="assets/img/aeroclid-logo-160.png"
+             srcset="assets/img/aeroclid-logo-160.png 160w, assets/img/aeroclid-logo-320.png 320w, assets/img/aeroclid-logo.png 820w"
+             sizes="64px"
              alt="Logotipo de Aero-CLID Archipiélago: dron en plano cenital sobre Tenerife"
              width="820" height="587">
         <span class="marca__texto">
@@ -49,7 +53,7 @@
       </button>
 
       <nav class="nav" id="navegacion-principal" aria-label="Navegación principal">
-        <ul class="nav__lista">
+        <ul role="list" class="nav__lista">
           <li><a class="nav__enlace" href="index.html">Inicio</a></li>
           <li><a class="nav__enlace" href="servicios.html" aria-current="page">Servicios</a></li>
           <li><a class="nav__enlace" href="equipo.html">Equipo</a></li>
@@ -77,7 +81,7 @@
       </svg>
       <div class="contenedor" style="position:relative;z-index:1">
         <nav class="migas" aria-label="Migas de pan">
-          <ol><li><a href="index.html">Inicio</a></li><li>Servicios</li></ol>
+          <ol role="list"><li><a href="index.html">Inicio</a></li><li>Servicios</li></ol>
         </nav>
         <h1>Servicios</h1>
         <p>Una Fase 1 comercial lista para contratar y una Fase 2 que es, estrictamente,
@@ -156,7 +160,7 @@
         </div>
 
         <h3 class="solo-lectores">Pasos del flujo operativo</h3>
-        <ol class="pasos pasos--horizontal aparece">
+        <ol role="list" class="pasos pasos--horizontal aparece">
           <li class="paso">
             <span class="paso__num" aria-hidden="true">1</span>
             <div class="paso__cuerpo">
@@ -221,7 +225,7 @@
 
           <article class="tarjeta tarjeta--plana aparece">
             <h3>Pasos previstos de la investigación</h3>
-            <ol class="pasos" style="margin-top:.6em">
+            <ol role="list" class="pasos" style="margin-top:.6em">
               <li class="paso paso--id">
                 <span class="paso__num" aria-hidden="true">1</span>
                 <div class="paso__cuerpo">
@@ -314,7 +318,7 @@
             </svg>
             <p><span class="distintivo distintivo--fase1">Fase 1</span></p>
             <h3 class="dron__nombre">DJI Matrice 5T</h3>
-            <ul class="dron__specs">
+            <ul role="list" class="dron__specs">
               <li><span>Sensor térmico radiométrico <strong>1280 × 1024</strong> píxeles</span></li>
               <li><span>Protección ambiental <strong>IP55</strong> (polvo y agua)</span></li>
               <li><span>Hasta <strong>59 minutos</strong> de autonomía de vuelo</span></li>
@@ -337,7 +341,7 @@
             </svg>
             <p><span class="distintivo distintivo--fase1">Fase 1</span></p>
             <h3 class="dron__nombre">DJI Matrice 4T / 30T</h3>
-            <ul class="dron__specs">
+            <ul role="list" class="dron__specs">
               <li><span>Sensores térmicos de <strong>640 × 512</strong> píxeles</span></li>
               <li><span>Plataformas <strong>industriales</strong> de respuesta rápida</span></li>
             </ul>
@@ -359,10 +363,10 @@
             </svg>
             <p><span class="distintivo distintivo--fase2">Fase 2 · En investigación</span></p>
             <h3 class="dron__nombre">DJI FlyCart 30</h3>
-            <ul class="dron__specs">
-              <li><span>Hasta <strong>30 kg</strong> con doble batería o cabrestante</span></li>
-              <li><span>Dimensión característica de <strong>3,085 m</strong></span></li>
-              <li><span>Supera los 3 m de la PDRA-S01[F]: exige <strong>SORA completo</strong></span></li>
+            <ul role="list" class="dron__specs">
+              <li><span>Hasta <strong>30 kg</strong> con doble batería o cabrestante</span></li>
+              <li><span>Dimensión característica de <strong>3,085 m</strong></span></li>
+              <li><span>Supera los 3 m de la PDRA-S01[F]: exige <strong>SORA completo</strong></span></li>
             </ul>
           </article>
 
@@ -383,9 +387,9 @@
             </svg>
             <p><span class="distintivo distintivo--neutro">Fase 2 · Solo referente comparativo</span></p>
             <h3 class="dron__nombre">DJI Agras T50</h3>
-            <ul class="dron__specs">
-              <li><span>Pulverización agrícola, <strong>40 L</strong> de capacidad</span></li>
-              <li><span>MTOM de <strong>92 kg</strong></span></li>
+            <ul role="list" class="dron__specs">
+              <li><span>Pulverización agrícola, <strong>40 L</strong> de capacidad</span></li>
+              <li><span>MTOM de <strong>92 kg</strong></span></li>
               <li><span>Referente de comparación: <strong>no forma parte de la flota</strong></span></li>
             </ul>
           </article>
@@ -409,7 +413,7 @@
               <tr>
                 <td>1</td>
                 <th scope="row">DJI Matrice 5T</th>
-                <td>Térmico radiométrico 1280 × 1024, IP55, hasta 59 min</td>
+                <td>Térmico radiométrico 1280 × 1024, IP55, hasta 59 min</td>
               </tr>
               <tr>
                 <td>1</td>
@@ -419,12 +423,12 @@
               <tr>
                 <td>2</td>
                 <th scope="row">DJI FlyCart 30</th>
-                <td>Hasta 30 kg con doble batería o cabrestante; dimensión característica 3,085 m</td>
+                <td>Hasta 30 kg con doble batería o cabrestante; dimensión característica 3,085 m</td>
               </tr>
               <tr>
                 <td>2 (referente)</td>
                 <th scope="row">DJI Agras T50</th>
-                <td>Pulverización agrícola, 40 L, MTOM 92 kg; solo comparativo</td>
+                <td>Pulverización agrícola, 40 L, MTOM 92 kg; solo comparativo</td>
               </tr>
             </tbody>
           </table>
@@ -447,21 +451,21 @@
         <div class="rejilla rejilla--2">
           <article class="tarjeta tarjeta--plana aparece">
             <h3>Registro y categorías de operación</h3>
-            <ul class="lista-simple">
+            <ul role="list" class="lista-simple">
               <li>Registro de operador UAS: <strong>RD 517/2024</strong> y
                   <strong>Reglamento de Ejecución (UE) 2019/947</strong>.</li>
               <li>En <strong>categoría Abierta está prohibido soltar material</strong>.</li>
               <li>Dispersar cargas exige <strong>categoría Específica</strong> y autorización
                   de AESA.</li>
               <li>La <strong>PDRA-S01[F]</strong> de AESA (dispersión de productos agrícolas y
-                  forestales) admite aeronaves de hasta <strong>3 m</strong>. El FlyCart 30
-                  (3,085 m) la supera y requiere <strong>SORA completo</strong>.</li>
+                  forestales) admite aeronaves de hasta <strong>3 m</strong>. El FlyCart 30
+                  (3,085 m) la supera y requiere <strong>SORA completo</strong>.</li>
             </ul>
           </article>
 
           <article class="tarjeta tarjeta--plana aparece">
             <h3>Protocolo de emergencias en Canarias</h3>
-            <ul class="lista-simple">
+            <ul role="list" class="lista-simple">
               <li>Protocolo de actuación de aeronaves pilotadas por control remoto en
                   situaciones de Protección Civil: <strong>Decreto 17/2026, de 2 de marzo</strong>
                   (BOC núm. 046, de 9 de marzo de 2026), incorporado al <strong>PLATECA</strong>.</li>
@@ -481,7 +485,7 @@
 
           <article class="tarjeta tarjeta--plana aparece">
             <h3>Mantenimiento y gestión de residuos</h3>
-            <ul class="lista-simple">
+            <ul role="list" class="lista-simple">
               <li>Inspecciones obligatorias <strong>pre y post vuelo</strong>.</li>
               <li><strong>Libro de mantenimiento</strong> con registro de horas y revisiones.</li>
               <li>Control de <strong>estanqueidad de los depósitos de ensayo</strong>.</li>
@@ -513,7 +517,10 @@
       <div class="pie__rejilla">
         <div>
           <span class="pie__marca">
-            <img src="assets/img/aeroclid-logo.png" alt="Aero-CLID Archipiélago"
+            <img src="assets/img/aeroclid-logo-160.png"
+                 srcset="assets/img/aeroclid-logo-160.png 160w, assets/img/aeroclid-logo-320.png 320w, assets/img/aeroclid-logo.png 820w"
+                 sizes="75px"
+                 alt="Aero-CLID Archipiélago"
                  width="820" height="587" loading="lazy">
           </span>
           <p class="pie__lema">«Más vale Aero-CLID volando que bosque quemando»</p>
@@ -523,7 +530,7 @@
 
         <div>
           <h2>Navegación</h2>
-          <ul>
+          <ul role="list">
             <li><a href="index.html">Inicio</a></li>
             <li><a href="servicios.html">Servicios</a></li>
             <li><a href="equipo.html">Equipo</a></li>
@@ -534,7 +541,7 @@
 
         <div>
           <h2>Servicios</h2>
-          <ul>
+          <ul role="list">
             <li><a href="servicios.html#fase-1">Vigilancia aérea preventiva</a></li>
             <li><a href="servicios.html#fase-1">Inspección térmica radiométrica</a></li>
             <li><a href="servicios.html#fase-1">Cartografía GIS</a></li>
@@ -545,7 +552,7 @@
 
         <div>
           <h2>Contacto de muestra</h2>
-          <ul>
+          <ul role="list">
             <li>contacto@aeroclid.example</li>
             <li>Tenerife, Islas Canarias</li>
             <li><a href="aviso-legal.html">Aviso legal</a></li>

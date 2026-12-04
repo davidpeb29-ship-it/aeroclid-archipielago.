@@ -282,11 +282,20 @@
     var lector = $('#simulador-lector', sim);
     var grafico = $('#simulador-grafico', sim);
 
+    // Recorta un valor al rango declarado en el deslizador de ese campo.
+    function acotar(clave, n) {
+      var r = campos[clave].rango;
+      var min = parseFloat(r.min), max = parseFloat(r.max);
+      if (isFinite(min)) { n = Math.max(min, n); }
+      if (isFinite(max)) { n = Math.min(max, n); }
+      return n;
+    }
+
     function leer() {
       var v = {};
       for (var k in campos) {
         var n = parseFloat(campos[k].numero.value);
-        v[k] = isFinite(n) ? n : VALORES_INICIALES[k];
+        v[k] = acotar(k, isFinite(n) ? n : VALORES_INICIALES[k]);
       }
       v.precio   = Math.max(0, v.precio);
       v.variable = Math.max(0, v.variable);
@@ -300,10 +309,20 @@
       var valor = origen === 'rango' ? c.rango.value : c.numero.value;
       if (origen === 'rango') { c.numero.value = valor; }
       else if (valor !== '' && isFinite(parseFloat(valor))) {
-        var n = parseFloat(valor);
-        var min = parseFloat(c.rango.min), max = parseFloat(c.rango.max);
-        c.rango.value = Math.max(min, Math.min(max, n));
+        c.rango.value = acotar(clave, parseFloat(valor));
       }
+    }
+
+    // Al abandonar el campo se escribe el valor que de verdad se ha usado:
+    // ni un campo vacio ni una cifra fuera de rango pueden contradecir al resultado.
+    function consolidar(clave) {
+      var c = campos[clave];
+      var n = parseFloat(c.numero.value);
+      if (!isFinite(n)) { n = VALORES_INICIALES[clave]; }
+      n = acotar(clave, n);
+      if (clave === 'jornadas') { n = Math.round(n); }
+      c.numero.value = n;
+      c.rango.value = n;
     }
 
     function calcular() {
@@ -480,6 +499,7 @@
       c.rango.addEventListener('input', function () { sincronizar('rango', clave); calcular(); });
       c.numero.addEventListener('input', function () { sincronizar('numero', clave); calcular(); });
       c.numero.addEventListener('change', function () { sincronizar('numero', clave); calcular(); });
+      c.numero.addEventListener('blur', function () { consolidar(clave); calcular(); });
     });
 
     var restablecer = $('#simulador-restablecer', sim);
@@ -635,6 +655,29 @@
   }
 
   /* ---------------------------------------------------------------------
+     Saltos largos sin animación
+     En el plan de empresa un salto del índice puede recorrer más de 8.000 px:
+     animarlo tarda varios segundos y marea. A partir de dos pantallas y media
+     el salto se hace instantáneo; los cortos siguen siendo suaves.
+     --------------------------------------------------------------------- */
+  function iniciarSaltosLargos() {
+    var raiz = document.documentElement;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) { return; }
+      var id = a.getAttribute('href').slice(1);
+      if (!id) { return; }
+      var destino = document.getElementById(id);
+      if (!destino) { return; }
+      var distancia = Math.abs(destino.getBoundingClientRect().top);
+      if (distancia < window.innerHeight * 2.5) { return; }
+      var previo = raiz.style.scrollBehavior;
+      raiz.style.scrollBehavior = 'auto';
+      window.setTimeout(function () { raiz.style.scrollBehavior = previo; }, 0);
+    }, true);
+  }
+
+  /* ---------------------------------------------------------------------
      Arranque
      --------------------------------------------------------------------- */
   function arrancar() {
@@ -647,6 +690,7 @@
     iniciarSimulador();
     iniciarFormulario();
     iniciarTablas();
+    iniciarSaltosLargos();
   }
 
   if (document.readyState === 'loading') {
