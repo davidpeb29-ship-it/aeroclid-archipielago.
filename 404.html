@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada (404) · Aero-CLID Archipiélago S.L.</title>
+<meta name="description" content="La página solicitada no existe. Vuelve al inicio de Aero-CLID Archipiélago.">
+<meta name="theme-color" content="#0B2545">
+<meta name="robots" content="noindex, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Aero-CLID Archipiélago S.L.">
+<meta property="og:title" content="Página no encontrada (404) · Aero-CLID Archipiélago S.L.">
+<meta property="og:description" content="La página solicitada no existe. Vuelve al inicio de Aero-CLID Archipiélago.">
+<meta property="og:image" content="assets/img/og-aeroclid.png">
+<meta property="og:image:alt" content="Logotipo de Aero-CLID Archipiélago sobre fondo blanco">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/img/og-aeroclid.png">
+<meta name="twitter:title" content="Página no encontrada (404) · Aero-CLID Archipiélago S.L.">
+<meta name="twitter:description" content="La página solicitada no existe. Vuelve al inicio de Aero-CLID Archipiélago.">
+
+<script>
+/* GitHub Pages sirve esta página para CUALQUIER ruta inexistente, también para rutas
+   profundas como /repositorio/a/b/c. Por eso 404.html no enlaza ninguna hoja de estilos
+   ni script externo: lleva su propio CSS dentro. Para que los enlaces apunten al sitio
+   correcto a cualquier profundidad, se calcula la raíz del sitio y se inserta un <base>.
+   Sin JavaScript, los enlaces relativos siguen funcionando desde la raíz del sitio. */
+(function () {
+  try {
+    var ruta = location.pathname;
+    var raiz = '/';
+    if (/\.github\.io$/i.test(location.hostname)) {
+      var trozos = ruta.split('/').filter(Boolean);
+      if (trozos.length > 0) { raiz = '/' + trozos[0] + '/'; }
+    }
+    document.head.insertAdjacentHTML('beforeend', '<base href="' + raiz + '">');
+  } catch (e) { /* sin base: se usan las rutas relativas */ }
+})();
+</script>
+
+<style>
+:root{
+  --azul-noche:#0B2545;--azul-oceano:#133C68;--azul-tec:#1769AA;--cian:#38BDF8;
+  --verde-forestal:#1B7A43;--verde-vivo:#7AB929;
+  --texto:#16202E;--texto-suave:#4A5768;--fondo:#F4F7FB;--borde:#D3DEEA;--borde-fuerte:#B2C4D6;
+  --fuente:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--fuente);line-height:1.65;color:var(--texto);
+     background:var(--fondo);display:flex;flex-direction:column;min-height:100vh}
+a{color:#12558C;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--azul-tec);outline-offset:2px;border-radius:4px}
+.saltar{position:absolute;left:12px;top:-100px;z-index:9;background:var(--azul-noche);
+        color:#fff;padding:12px 20px;border-radius:0 0 8px 8px;font-weight:600;
+        text-decoration:none;transition:top .2s}
+.saltar:focus{top:0;color:#fff}
+.contenedor{width:100%;max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.cabecera{background:#fff;border-bottom:1px solid var(--borde)}
+.cabecera__barra{display:flex;align-items:center;min-height:72px}
+.marca{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--azul-noche)}
+.marca__nombre{font-weight:800;font-size:1.04rem;letter-spacing:-.02em;line-height:1.1;display:block}
+.marca__nombre em{font-style:normal;color:var(--verde-forestal)}
+.marca__sub{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;
+            color:var(--texto-suave);font-weight:600;display:block}
+.marca svg{width:46px;height:46px;flex:none}
+main{flex:1;display:grid;place-items:center;text-align:center;padding-block:clamp(50px,9vw,110px)}
+h1{font-size:clamp(1.7rem,1.2rem + 2vw,2.5rem);color:var(--azul-noche);
+   margin:0 0 .5em;line-height:1.2;letter-spacing:-.012em}
+.codigo{font-size:clamp(5rem,3rem + 14vw,11rem);font-weight:900;line-height:.85;
+        background:linear-gradient(130deg,var(--azul-tec),var(--cian),var(--verde-vivo));
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+        -webkit-text-fill-color:transparent;margin:0 0 .12em;letter-spacing:-.04em}
+@supports not (background-clip:text){.codigo{color:var(--azul-tec);-webkit-text-fill-color:currentColor}}
+.sub{max-width:52ch;margin:0 auto;color:var(--texto-suave);font-size:1.08rem}
+.botones{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.boton{display:inline-flex;align-items:center;justify-content:center;padding:.78em 1.5em;
+       border:2px solid var(--verde-forestal);border-radius:999px;background:var(--verde-forestal);
+       color:#fff;font:inherit;font-weight:650;font-size:.98rem;text-decoration:none;
+       transition:transform .2s,box-shadow .2s}
+.boton:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(11,37,69,.08),0 12px 32px rgba(11,37,69,.1);color:#fff}
+.boton--sec{background:transparent;color:var(--azul-noche);border-color:var(--borde-fuerte)}
+.boton--sec:hover{background:#fff;border-color:var(--azul-tec);color:var(--azul-noche)}
+.pie{background:var(--azul-noche);color:#B9CFE6;font-size:.86rem;padding:22px 0}
+.pie p{margin:0 0 .4em;max-width:78ch}
+.pie a{color:#B9CFE6}
+.pie a:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}
+  .boton:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__barra">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 48 48" role="img" aria-label="Aero-CLID Archipiélago">
+        <circle cx="24" cy="24" r="23" fill="#0B2545"/>
+        <path d="M14 15h6M28 15h6" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="19" y="17" width="10" height="6" rx="2" fill="#E4F3FF"/>
+        <path d="M24 23 17 36h14z" fill="#38BDF8" fill-opacity=".55"/>
+        <path d="M10 39c5-3 9-3 14 0s9 3 14 0" stroke="#7AB929" stroke-width="2.4"
+              fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <span class="marca__nombre">Aero-<em>CLID</em></span>
+        <span class="marca__sub">Archipiélago</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+    <p class="codigo" aria-hidden="true">404</p>
+    <h1>Esta página no está en el mapa</h1>
+    <p class="sub">El enlace que has seguido no existe o ha cambiado de sitio. Vuelve al
+       inicio y continúa desde ahí.</p>
+    <div class="botones">
+      <a class="boton" href="index.html">Volver al inicio</a>
+      <a class="boton boton--sec" href="servicios.html">Ver servicios</a>
+      <a class="boton boton--sec" href="plan-de-empresa.html">Plan de empresa</a>
+      <a class="boton boton--sec" href="contacto.html">Contacto</a>
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Proyecto académico · CIFP Los Gladiolos · Módulo EMR. Aero-CLID Archipiélago S.L. es
+       una empresa simulada con fines educativos.</p>
+    <p><a href="aviso-legal.html">Aviso legal</a> · contacto@aeroclid.example (dirección de
+       muestra) · Tenerife, Islas Canarias</p>
+  </div>
+</footer>
+
+</body>
+</html>

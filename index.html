@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aero-CLID Archipiélago S.L. · Vigilancia térmica con drones en Canarias</title>
+<meta name="description" content="Proyecto académico de empresa simulada: vigilancia térmica radiométrica y cartografía GIS para la prevención de incendios forestales en Canarias. Modelo Lean en dos fases.">
+<meta name="author" content="Aero-CLID Archipiélago S.L. (proyecto académico)">
+<meta name="theme-color" content="#0B2545">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Aero-CLID Archipiélago S.L.">
+<meta property="og:title" content="Aero-CLID Archipiélago S.L. · Vigilancia térmica con drones en Canarias">
+<meta property="og:description" content="Proyecto académico de empresa simulada: vigilancia térmica radiométrica y cartografía GIS para la prevención de incendios forestales en Canarias. Modelo Lean en dos fases.">
+<meta property="og:image" content="assets/img/og-aeroclid.png">
+<meta property="og:image:alt" content="Logotipo de Aero-CLID Archipiélago sobre fondo blanco">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aero-CLID Archipiélago S.L. · Vigilancia térmica con drones en Canarias">
+<meta name="twitter:description" content="Proyecto académico de empresa simulada: vigilancia térmica radiométrica y cartografía GIS para la prevención de incendios forestales en Canarias. Modelo Lean en dos fases.">
+<meta name="twitter:image" content="assets/img/og-aeroclid.png">
+
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.remove('sin-js');</script>
+</head>
+<body>
+
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__barra">
+      <a class="marca" href="index.html">
+        <img class="marca__logo" src="assets/img/aeroclid-logo.png"
+             alt="Logotipo de Aero-CLID Archipiélago: dron en plano cenital sobre Tenerife"
+             width="820" height="587">
+        <span class="marca__texto">
+          <span class="marca__nombre">Aero-<em>CLID</em></span>
+          <span class="marca__sub">Archipiélago</span>
+        </span>
+      </a>
+
+      <button class="menu-boton" type="button" aria-expanded="false"
+              aria-controls="navegacion-principal">
+        <span class="menu-boton__icono" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-boton__texto">Menú</span>
+      </button>
+
+      <nav class="nav" id="navegacion-principal" aria-label="Navegación principal">
+        <ul class="nav__lista">
+          <li><a class="nav__enlace" href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="nav__enlace" href="servicios.html">Servicios</a></li>
+          <li><a class="nav__enlace" href="equipo.html">Equipo</a></li>
+          <li><a class="nav__enlace" href="plan-de-empresa.html">Plan de empresa</a></li>
+          <li><a class="nav__enlace" href="contacto.html">Contacto</a></li>
+        </ul>
+        <div class="nav__cta">
+          <a class="boton boton--primario boton--pequeno" href="contacto.html">Solicitar información</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="contenedor hero__contenido">
+        <div>
+          <p class="hero__insignia"><span class="punto" aria-hidden="true"></span>
+             Proyecto académico · Empresa simulada</p>
+          <h1>Aero-CLID Archipiélago</h1>
+          <p class="hero__eslogan">«Más vale Aero-CLID volando que bosque quemando»</p>
+          <p class="hero__sub">Vigilancia térmica y cartografía GIS para la prevención de
+             incendios forestales en Canarias.</p>
+          <div class="grupo-botones">
+            <a class="boton boton--primario" href="servicios.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12h4l3-8 4 16 3-8h4"/>
+              </svg>
+              Ver servicios
+            </a>
+            <a class="boton boton--contorno-claro" href="plan-de-empresa.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h10l6 6v10a0 0 0 0 1 0 0H4z"/><path d="M14 4v6h6"/>
+                <path d="M8 14h8M8 18h5"/>
+              </svg>
+              Plan de empresa
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__marco">
+          <img src="assets/img/aeroclid-logo.png" width="820" height="587" fetchpriority="high"
+               alt="Logotipo de Aero-CLID Archipiélago: dron en plano cenital que proyecta un haz
+                    de escaneo térmico sobre Tenerife con un árbol autóctono, el resto del
+                    archipiélago y ondas oceánicas">
+        </div>
+      </div>
+
+      <div class="contenedor">
+        <ul class="cifras">
+          <li class="cifra">
+            <div class="cifra__valor">2 <small>fases</small></div>
+            <div class="cifra__etiqueta">Modelo <em>Lean Start-up</em></div>
+            <span class="cifra__nota">Fase 1 comercial · Fase 2 en investigación</span>
+          </li>
+          <li class="cifra">
+            <div class="cifra__valor">4 <small>socios</small></div>
+            <div class="cifra__etiqueta">Equipo promotor</div>
+            <span class="cifra__nota">25 % del capital cada uno</span>
+          </li>
+          <li class="cifra">
+            <div class="cifra__valor">59 <small>minutos</small></div>
+            <div class="cifra__etiqueta">Hasta, de autonomía de vuelo</div>
+            <span class="cifra__nota">DJI Matrice 5T, dato del fabricante</span>
+          </li>
+          <li class="cifra">
+            <div class="cifra__valor">6 <small>ODS</small></div>
+            <div class="cifra__etiqueta">Agenda 2030</div>
+            <span class="cifra__nota">ODS 8, 9, 12, 13, 15 y 17</span>
+          </li>
+        </ul>
+      </div>
+
+      <svg class="hero__ondas" viewBox="0 0 1440 120" preserveAspectRatio="none"
+           aria-hidden="true" focusable="false">
+        <path d="M0 64c160-38 320-38 480 0s320 38 480 0 320-38 480 0v56H0z" fill="#1769AA"
+              opacity=".35"/>
+        <path d="M0 82c160-30 320-30 480 0s320 30 480 0 320-30 480 0v38H0z" fill="#38BDF8"
+              opacity=".3"/>
+        <path d="M0 96c180-24 360-24 540 0s360 24 540 0 180-16 360-8v32H0z" fill="#F4F7FB"/>
+      </svg>
+    </section>
+
+    <!-- ================= EL PROBLEMA ================= -->
+    <section class="seccion" aria-labelledby="t-problema">
+      <div class="contenedor">
+        <div class="titulo-bloque aparece">
+          <p class="antetitulo">El problema</p>
+          <h2 id="t-problema">La ventana nocturna en terreno abrupto queda al descubierto</h2>
+          <p>Los cambios en las masas de aire cálido de los vientos del Este están desplazando
+             al alisio, vital para la laurisilva, el bosque de la era terciaria que sobrevive en
+             la Macaronesia. Prevenir cuesta mucho menos que extinguir.</p>
+        </div>
+
+        <div class="rejilla rejilla--3">
+          <article class="tarjeta aparece">
+            <div class="tarjeta__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a7 7 0 0 0-1 10c0 2-1 3-1 4a2 2 0 1 0 4 0c0-1-1-2-1-4a7 7 0 0 0-1-10z"/>
+                <path d="M5 21h14"/>
+              </svg>
+            </div>
+            <h3>De noche no vuelan los helicópteros</h3>
+            <p>En la franja nocturna los medios aéreos tripulados quedan inoperativos en este
+               tipo de terreno, según recoge el plan de empresa, y los retenes terrestres
+               tardan en llegar a las zonas abruptas.</p>
+          </article>
+
+          <article class="tarjeta aparece">
+            <div class="tarjeta__icono tarjeta__icono--cian" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/>
+              </svg>
+            </div>
+            <h3>El humo denso ciega la observación visual</h3>
+            <p>Un sensor térmico radiométrico localiza puntos calientes (<em>hotspots</em>) bajo
+               capas densas de humo y en plena oscuridad, cuando la cámara convencional ya no
+               aporta información útil.</p>
+          </article>
+
+          <article class="tarjeta aparece">
+            <div class="tarjeta__icono tarjeta__icono--verde" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-6-4.6-6-9a6 6 0 1 1 12 0c0 4.4-6 9-6 9z"/><circle cx="12" cy="12" r="2.2"/>
+              </svg>
+            </div>
+            <h3>Decidir exige coordenadas, no imágenes sueltas</h3>
+            <p>El Puesto de Mando Avanzado necesita posiciones precisas y cartografía
+               procesada para asignar recursos; un vídeo sin georreferenciar no sirve para
+               tomar decisiones tácticas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROPUESTA DIFERENCIAL ================= -->
+    <section class="seccion seccion--oscura" aria-labelledby="t-propuesta">
+      <div class="contenedor">
+        <div class="titulo-bloque aparece">
+          <p class="antetitulo">Propuesta diferencial</p>
+          <h2 id="t-propuesta">No vendemos vuelos de dron: entregamos análisis listo para decidir</h2>
+          <p>Nuestro valor añadido es el análisis térmico radiométrico geoespacial ya procesado
+             —ortomosaicos y coordenadas— para la toma de decisiones en emergencias.</p>
+        </div>
+
+        <div class="rejilla rejilla--3">
+          <article class="tarjeta aparece">
+            <h3>Dato procesado, no material en bruto</h3>
+            <p>Entregamos ortomosaicos térmicos y coordenadas precisas, no horas de grabación
+               sin tratar.</p>
+          </article>
+          <article class="tarjeta aparece">
+            <h3>El hueco de la noche y del terreno abrupto</h3>
+            <p>Cubrimos la vigilancia nocturna en terrenos donde no vuelan helicópteros y los
+               retenes tardan en llegar.</p>
+          </article>
+          <article class="tarjeta aparece">
+            <h3>I+D ecocompatible con rigor</h3>
+            <p>Impulsamos una línea de investigación de respuesta táctica ecocompatible, sin
+               presentarla nunca como servicio contratable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAS DOS FASES ================= -->
+    <section class="seccion" aria-labelledby="t-fases">
+      <div class="contenedor">
+        <div class="titulo-bloque aparece">
+          <p class="antetitulo">Modelo en dos fases</p>
+          <h2 id="t-fases">Arranque ágil y validación progresiva</h2>
+          <p>Un modelo <em>Lean Start-up</em> que separa con claridad lo que se puede contratar
+             hoy de lo que todavía está en investigación.</p>
+        </div>
+
+        <div class="rejilla rejilla--2">
+          <article class="tarjeta tarjeta--destacada aparece">
+            <p><span class="distintivo distintivo--fase1">Fase 1 · Servicio comercial</span></p>
+            <h3>Vigilancia, inspección térmica y cartografía GIS</h3>
+            <p>Viable desde el primer día en lo legal y en lo económico, con equipos en alquiler
+               o <em>renting</em>.</p>
+            <ul class="lista-check">
+              <li>Vigilancia aérea preventiva de masas forestales.</li>
+              <li>Inspección térmica radiométrica de puntos calientes, de noche o bajo humo denso.</li>
+              <li>Cartografía GIS de masas forestales e infraestructuras críticas.</li>
+              <li>Verificación de fajas de seguridad en tendidos eléctricos.</li>
+            </ul>
+            <p style="margin-top:1.1em"><a class="boton boton--secundario boton--pequeno"
+               href="servicios.html#fase-1">Detalle de la Fase 1</a></p>
+          </article>
+
+          <article class="tarjeta aparece">
+            <p><span class="distintivo distintivo--fase2">Fase 2 · En investigación</span></p>
+            <h3>I+D experimental de cargas biodegradables</h3>
+            <div class="aviso-id">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 9v4"/><path d="M12 17h.01"/>
+                <path d="M10.3 3.9 2.4 17.3A2 2 0 0 0 4.1 20.3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+              </svg>
+              <p><strong>No es un servicio contratable.</strong> Es una línea de investigación
+                 futura. <strong>No existe ningún acuerdo ni convenio firmado</strong> con la
+                 ULL, el CSIC ni ningún otro organismo.</p>
+            </div>
+            <p>Estudio de drones de carga pesada para aplicar extintores biodegradables
+               (como hidrogeles) en conatos de difícil acceso.</p>
+            <p style="margin-top:1.1em"><a class="boton boton--secundario boton--pequeno"
+               href="servicios.html#fase-2">Detalle de la Fase 2</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PÚBLICO OBJETIVO ================= -->
+    <section class="seccion seccion--alt" aria-labelledby="t-publico">
+      <div class="contenedor">
+        <div class="titulo-bloque aparece">
+          <p class="antetitulo">A quién nos dirigimos</p>
+          <h2 id="t-publico">Público objetivo y clientes potenciales</h2>
+          <p>Las entidades que se citan a continuación son <strong>público objetivo y clientes
+             potenciales</strong>. No son clientes ni colaboradores: no existe ninguna relación
+             comercial establecida.</p>
+        </div>
+
+        <div class="rejilla rejilla--2">
+          <article class="tarjeta tarjeta--acento aparece">
+            <p><span class="distintivo distintivo--azul">B2G · 70 % estimado</span></p>
+            <h3>Sector público</h3>
+            <ul class="lista-simple">
+              <li>Cabildo Insular de Tenerife: Medio Natural, operativo BRIFOR y Seguridad y
+                  Emergencias.</li>
+              <li>Gobierno de Canarias: Dirección General de Emergencias, CECOES 112 y equipos
+                  EIRIF.</li>
+              <li>Consorcio de Bomberos de Tenerife.</li>
+              <li>Ayuntamientos con masa forestal o zonas de interfaz urbano-rural.</li>
+            </ul>
+          </article>
+
+          <article class="tarjeta tarjeta--acento aparece">
+            <p><span class="distintivo distintivo--azul">B2B · 30 % estimado</span></p>
+            <h3>Sector privado</h3>
+            <ul class="lista-simple">
+              <li>Compañías energéticas, para fajas de seguridad en tendidos eléctricos.</li>
+              <li>Montes privados y entidades de custodia del territorio.</li>
+              <li>Turismo en interfaz forestal: perímetros de autoprotección.</li>
+              <li>Contratistas ambientales (modelo B2B2G) y compañías aseguradoras.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="nota aparece" style="margin-top:1.4em">
+          <strong>Nota académica:</strong> los porcentajes del 70 % y el 30 % son estimaciones
+          propias del plan de empresa, no cifras contrastadas de mercado.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= CIFRAS DEL PLAN ================= -->
+    <section class="seccion" aria-labelledby="t-cifras">
+      <div class="contenedor">
+        <div class="titulo-bloque aparece">
+          <p class="antetitulo">Previsiones del plan</p>
+          <h2 id="t-cifras">Las cifras del año 1</h2>
+          <p>Todas las magnitudes son previsiones académicas del plan de empresa.</p>
+        </div>
+
+        <ul class="cifras cifras--claras aparece" style="margin-top:0">
+          <li class="cifra">
+            <div class="cifra__valor">17.500 €</div>
+            <div class="cifra__etiqueta">Necesidad total de capital inicial</div>
+          </li>
+          <li class="cifra">
+            <div class="cifra__valor">4.000 €</div>
+            <div class="cifra__etiqueta">Capital social (4 × 1.000 €)</div>
+          </li>
+          <li class="cifra">
+            <div class="cifra__valor">45.000 €</div>
+            <div class="cifra__etiqueta">Ingresos de explotación previstos</div>
+          </li>
+          <li class="cifra">
+            <div class="cifra__valor">5.008,62 €</div>
+            <div class="cifra__etiqueta">Beneficio neto previsto del año 1</div>
+          </li>
+        </ul>
+
+        <p class="centrado" style="margin-top:28px">
+          <a class="boton" href="plan-de-empresa.html#ap-10">Ver inversión y financiación</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= LLAMADA FINAL ================= -->
+    <section class="seccion seccion--alt" aria-labelledby="t-cta">
+      <div class="contenedor">
+        <div class="cta-final aparece">
+          <div>
+            <h2 id="t-cta">¿Quieres conocer la propuesta en detalle?</h2>
+            <p>Escríbenos a través del formulario de demostración y te explicamos el alcance de
+               la Fase 1, las modalidades de presupuesto y el plan de empresa completo.</p>
+          </div>
+          <p class="mb-0"><a class="boton boton--claro" href="contacto.html">Ir a contacto</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <span class="pie__marca">
+            <img src="assets/img/aeroclid-logo.png" alt="Aero-CLID Archipiélago"
+                 width="820" height="587" loading="lazy">
+          </span>
+          <p class="pie__lema">«Más vale Aero-CLID volando que bosque quemando»</p>
+          <p>Vigilancia térmica y cartografía GIS para la prevención de incendios
+             forestales en Canarias.</p>
+        </div>
+
+        <div>
+          <h2>Navegación</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="plan-de-empresa.html">Plan de empresa</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Servicios</h2>
+          <ul>
+            <li><a href="servicios.html#fase-1">Vigilancia aérea preventiva</a></li>
+            <li><a href="servicios.html#fase-1">Inspección térmica radiométrica</a></li>
+            <li><a href="servicios.html#fase-1">Cartografía GIS</a></li>
+            <li><a href="servicios.html#fase-1">Fajas de seguridad</a></li>
+            <li><a href="servicios.html#fase-2">I+D (en investigación)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Contacto de muestra</h2>
+          <ul>
+            <li>contacto@aeroclid.example</li>
+            <li>Tenerife, Islas Canarias</li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="pie__simulada">
+        <strong>Aviso:</strong> los datos de contacto son de muestra y no corresponden a
+        ninguna dirección real. El formulario de la web no envía ni almacena información.
+      </p>
+
+      <div class="pie__legal">
+        <p>Proyecto académico · CIFP Los Gladiolos · Módulo EMR. Aero-CLID Archipiélago S.L. es una empresa simulada con fines educativos.</p>
+        <p>&copy; 2026 Aero-CLID Archipiélago S.L. (simulada)</p>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
