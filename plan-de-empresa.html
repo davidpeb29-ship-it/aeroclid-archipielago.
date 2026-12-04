@@ -984,7 +984,7 @@
                 <div class="control__entrada">
                   <input type="range" id="rango-precio" min="0" max="2000" step="10" value="750"
                          aria-labelledby="num-precio">
-                  <input type="number" id="num-precio" min="0" max="2000" step="10" value="750"
+                  <input type="number" id="num-precio" min="0" max="2000" step="any" value="750"
                          inputmode="decimal">
                 </div>
               </div>
@@ -997,7 +997,7 @@
                 <div class="control__entrada">
                   <input type="range" id="rango-variable" min="0" max="2000" step="10" value="200"
                          aria-labelledby="num-variable">
-                  <input type="number" id="num-variable" min="0" max="2000" step="10" value="200"
+                  <input type="number" id="num-variable" min="0" max="2000" step="any" value="200"
                          inputmode="decimal">
                 </div>
               </div>
@@ -1010,7 +1010,7 @@
                 <div class="control__entrada">
                   <input type="range" id="rango-fijos" min="0" max="80000" step="250" value="27107.5"
                          aria-labelledby="num-fijos">
-                  <input type="number" id="num-fijos" min="0" max="80000" step="0.01" value="27107.5"
+                  <input type="number" id="num-fijos" min="0" max="80000" step="any" value="27107.5"
                          inputmode="decimal">
                 </div>
                 <p class="campo__ayuda" style="margin:.4em 0 0">27.107,50 € = 18.000 personal y
@@ -1025,7 +1025,7 @@
                 <div class="control__entrada">
                   <input type="range" id="rango-jornadas" min="0" max="250" step="1" value="60"
                          aria-labelledby="num-jornadas">
-                  <input type="number" id="num-jornadas" min="0" max="250" step="1" value="60"
+                  <input type="number" id="num-jornadas" min="0" max="250" step="any" value="60"
                          inputmode="numeric">
                 </div>
               </div>
@@ -1053,6 +1053,8 @@
                 <div class="resultado">
                   <span class="resultado__etiqueta">Jornadas de equilibrio</span>
                   <span class="resultado__valor" id="res-jornadas">50</span>
+                  <span class="resultado__nota" id="res-jornadas-exactas">49,29 jornadas
+                        exactas, redondeadas al alza a jornadas completas</span>
                 </div>
                 <div class="resultado">
                   <span class="resultado__etiqueta">Facturación de equilibrio</span>
@@ -1061,6 +1063,12 @@
                 <div class="resultado resultado--destacado" id="caja-resultado">
                   <span class="resultado__etiqueta">Resultado antes de impuestos</span>
                   <span class="resultado__valor" id="res-resultado">5.892,50 €</span>
+                </div>
+                <div class="resultado">
+                  <span class="resultado__etiqueta">Beneficio neto estimado</span>
+                  <span class="resultado__valor" id="res-neto">5.008,62 €</span>
+                  <span class="resultado__nota" id="res-impuesto">tras 883,88 € de Impuesto
+                        sobre Sociedades al 15 %</span>
                 </div>
                 <div class="resultado">
                   <span class="resultado__etiqueta">Margen de contribución</span>
@@ -1239,7 +1247,146 @@
         <p>Se prevén <strong>5.500 € de saldo inicial</strong> en cuenta como colchón ante
            retrasos de cobro en las facturas B2G, de manera que el saldo acumulado no llegue a
            ser negativo durante el primer año.</p>
-        <!-- TODO: plan de tesorería enero-diciembre -->
+        <div class="tabla-envoltorio">
+          <table>
+            <caption>Plan de tesorería previsional mensual (enero–diciembre)
+              <span class="caption-nota">Cobros y pagos efectivos, en euros. Los pagos fijos
+                mensuales son 1.500,00&nbsp;€ de personal y RETA, 625,00&nbsp;€ de servicios
+                exteriores y seguros y 50,63&nbsp;€ de intereses del préstamo. La amortización
+                de 1.000,00&nbsp;€ no figura porque no supone salida de caja: por eso los pagos
+                del año suman 38.107,50&nbsp;€ y no los 38.500,00&nbsp;€ de gasto de la cuenta
+                de resultados.</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Mes</th>
+                <th scope="col" class="cifra-celda">Jornadas</th>
+                <th scope="col" class="cifra-celda">Cobros</th>
+                <th scope="col" class="cifra-celda">Pagos variables</th>
+                <th scope="col" class="cifra-celda">Pagos fijos</th>
+                <th scope="col" class="cifra-celda">Total pagos</th>
+                <th scope="col" class="cifra-celda">Flujo neto</th>
+                <th scope="col" class="cifra-celda">Saldo acumulado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Enero</th>
+                  <td class="cifra-celda">2</td>
+                  <td class="cifra-celda">1.500,00</td>
+                  <td class="cifra-celda">400,00</td>
+                  <td class="cifra-celda">2.175,63</td>
+                  <td class="cifra-celda">2.575,63</td>
+                  <td class="cifra-celda">−1.075,63</td>
+                  <td class="cifra-celda"><strong>4.424,37</strong></td></tr>
+              <tr><th scope="row">Febrero</th>
+                  <td class="cifra-celda">2</td>
+                  <td class="cifra-celda">1.500,00</td>
+                  <td class="cifra-celda">400,00</td>
+                  <td class="cifra-celda">2.175,63</td>
+                  <td class="cifra-celda">2.575,63</td>
+                  <td class="cifra-celda">−1.075,63</td>
+                  <td class="cifra-celda"><strong>3.348,74</strong></td></tr>
+              <tr><th scope="row">Marzo</th>
+                  <td class="cifra-celda">3</td>
+                  <td class="cifra-celda">2.250,00</td>
+                  <td class="cifra-celda">600,00</td>
+                  <td class="cifra-celda">2.175,63</td>
+                  <td class="cifra-celda">2.775,63</td>
+                  <td class="cifra-celda">−525,63</td>
+                  <td class="cifra-celda"><strong>2.823,11</strong></td></tr>
+              <tr><th scope="row">Abril</th>
+                  <td class="cifra-celda">4</td>
+                  <td class="cifra-celda">3.000,00</td>
+                  <td class="cifra-celda">800,00</td>
+                  <td class="cifra-celda">2.175,63</td>
+                  <td class="cifra-celda">2.975,63</td>
+                  <td class="cifra-celda">+24,37</td>
+                  <td class="cifra-celda"><strong>2.847,48</strong></td></tr>
+              <tr><th scope="row">Mayo</th>
+                  <td class="cifra-celda">7</td>
+                  <td class="cifra-celda">5.250,00</td>
+                  <td class="cifra-celda">1.400,00</td>
+                  <td class="cifra-celda">2.175,63</td>
+                  <td class="cifra-celda">3.575,63</td>
+                  <td class="cifra-celda">+1.674,37</td>
+                  <td class="cifra-celda"><strong>4.521,85</strong></td></tr>
+              <tr><th scope="row">Junio</th>
+                  <td class="cifra-celda">8</td>
+                  <td class="cifra-celda">6.000,00</td>
+                  <td class="cifra-celda">1.600,00</td>
+                  <td class="cifra-celda">2.175,63</td>
+                  <td class="cifra-celda">3.775,63</td>
+                  <td class="cifra-celda">+2.224,37</td>
+                  <td class="cifra-celda"><strong>6.746,22</strong></td></tr>
+              <tr><th scope="row">Julio</th>
+                  <td class="cifra-celda">9</td>
+                  <td class="cifra-celda">6.750,00</td>
+                  <td class="cifra-celda">1.800,00</td>
+                  <td class="cifra-celda">2.175,62</td>
+                  <td class="cifra-celda">3.975,62</td>
+                  <td class="cifra-celda">+2.774,38</td>
+                  <td class="cifra-celda"><strong>9.520,60</strong></td></tr>
+              <tr><th scope="row">Agosto</th>
+                  <td class="cifra-celda">9</td>
+                  <td class="cifra-celda">6.750,00</td>
+                  <td class="cifra-celda">1.800,00</td>
+                  <td class="cifra-celda">2.175,62</td>
+                  <td class="cifra-celda">3.975,62</td>
+                  <td class="cifra-celda">+2.774,38</td>
+                  <td class="cifra-celda"><strong>12.294,98</strong></td></tr>
+              <tr><th scope="row">Septiembre</th>
+                  <td class="cifra-celda">7</td>
+                  <td class="cifra-celda">5.250,00</td>
+                  <td class="cifra-celda">1.400,00</td>
+                  <td class="cifra-celda">2.175,62</td>
+                  <td class="cifra-celda">3.575,62</td>
+                  <td class="cifra-celda">+1.674,38</td>
+                  <td class="cifra-celda"><strong>13.969,36</strong></td></tr>
+              <tr><th scope="row">Octubre</th>
+                  <td class="cifra-celda">5</td>
+                  <td class="cifra-celda">3.750,00</td>
+                  <td class="cifra-celda">1.000,00</td>
+                  <td class="cifra-celda">2.175,62</td>
+                  <td class="cifra-celda">3.175,62</td>
+                  <td class="cifra-celda">+574,38</td>
+                  <td class="cifra-celda"><strong>14.543,74</strong></td></tr>
+              <tr><th scope="row">Noviembre</th>
+                  <td class="cifra-celda">2</td>
+                  <td class="cifra-celda">1.500,00</td>
+                  <td class="cifra-celda">400,00</td>
+                  <td class="cifra-celda">2.175,62</td>
+                  <td class="cifra-celda">2.575,62</td>
+                  <td class="cifra-celda">−1.075,62</td>
+                  <td class="cifra-celda"><strong>13.468,12</strong></td></tr>
+              <tr><th scope="row">Diciembre</th>
+                  <td class="cifra-celda">2</td>
+                  <td class="cifra-celda">1.500,00</td>
+                  <td class="cifra-celda">400,00</td>
+                  <td class="cifra-celda">2.175,62</td>
+                  <td class="cifra-celda">2.575,62</td>
+                  <td class="cifra-celda">−1.075,62</td>
+                  <td class="cifra-celda"><strong>12.392,50</strong></td></tr>
+              <tr class="fila-total"><th scope="row">Total año</th>
+                  <td class="cifra-celda">60</td>
+                  <td class="cifra-celda">45.000,00</td>
+                  <td class="cifra-celda">12.000,00</td>
+                  <td class="cifra-celda">26.107,50</td>
+                  <td class="cifra-celda">38.107,50</td>
+                  <td class="cifra-celda">+6.892,50</td>
+                  <td class="cifra-celda">12.392,50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pista-scroll">Desliza la tabla horizontalmente para ver todas las columnas.</p>
+        <p>El saldo acumulado <strong>es positivo en los doce meses</strong>, que es lo que pide
+           la comprobación de tesorería. El punto más bajo es marzo, con 2.823,11&nbsp;€ en cuenta: el
+           colchón inicial de 5.500,00&nbsp;€ absorbe el primer trimestre, en el que los pagos
+           fijos corren antes de que arranque la campaña forestal. A partir de abril el flujo
+           mensual es positivo y el ejercicio cierra con 12.392,50&nbsp;€.</p>
+        <p class="campo__ayuda">El reparto de las 60 jornadas a lo largo del año es una
+           previsión estacional: mínimo en invierno y máximo entre junio y septiembre, cuando
+           el riesgo de incendio forestal es mayor en Canarias. Los totales anuales coinciden
+           con la cuenta de resultados previsional del apartado anterior.</p>
       </section>
 
       <section class="apartado" id="ap-12" aria-labelledby="h-ap12">

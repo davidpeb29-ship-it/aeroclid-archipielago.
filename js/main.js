@@ -273,8 +273,11 @@
 
     var salida = {
       jornadas:    $('#res-jornadas', sim),
+      exactas:     $('#res-jornadas-exactas', sim),
       facturacion: $('#res-facturacion', sim),
       resultado:   $('#res-resultado', sim),
+      neto:        $('#res-neto', sim),
+      impuesto:    $('#res-impuesto', sim),
       margen:      $('#res-margen', sim)
     };
     var cajaResultado = $('#caja-resultado', sim);
@@ -346,10 +349,26 @@
       var facturacionEq = v.fijos / ratioMargen;          // sin redondear el margen
       var resultado     = v.jornadas * margenUnit - v.fijos;
 
+      // El umbral se alcanza en una fracción de jornada; se redondea al alza porque
+      // una jornada no se factura a medias. Se muestran las dos cifras.
+      var jornadasExactas = v.fijos / margenUnit;
+
+      // Impuesto sobre Sociedades al 15 %, solo si hay beneficio. Se redondea el
+      // impuesto y después se resta, que es el orden con el que se calcula en el plan.
+      var impuesto = resultado > 0 ? Math.round(resultado * 15) / 100 : 0;
+      var neto     = resultado - impuesto;
+
       salida.jornadas.textContent    = fmtNum.format(jornadasEq);
+      salida.exactas.textContent     =
+        fmtNum.format(Math.round(jornadasExactas * 100) / 100) +
+        ' jornadas exactas, redondeadas al alza a jornadas completas';
       salida.facturacion.textContent = fmtEuro.format(facturacionEq);
       salida.resultado.textContent   = fmtEuro.format(resultado);
-      salida.margen.textContent      = fmtNum.format(Math.round(ratioMargen * 1000) / 10) + ' %';
+      salida.neto.textContent        = fmtEuro.format(neto);
+      salida.impuesto.textContent    = resultado > 0
+        ? 'tras ' + fmtEuro.format(impuesto) + ' de Impuesto sobre Sociedades al 15\u00a0%'
+        : 'sin Impuesto sobre Sociedades: no hay beneficio que gravar';
+      salida.margen.textContent      = fmtNum.format(Math.round(ratioMargen * 1000) / 10) + '\u00a0%';
 
       cajaResultado.classList.toggle('resultado--destacado', resultado >= 0);
       cajaResultado.classList.toggle('resultado--negativo', resultado < 0);
