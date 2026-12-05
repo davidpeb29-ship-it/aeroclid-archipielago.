@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Aero-CLID Archipiélago</title>
+<meta name="description" content="Formulario de contacto de demostración de un proyecto académico. No envía ni almacena datos. Correo de muestra y ámbito de operación.">
+<meta name="author" content="Aero-CLID Archipiélago S.L.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0C1722">
+<link rel="icon" href="assets/img/favicon.png" sizes="any" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/logo-320.png">
+<link rel="canonical" href="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./v2/contacto.html">
+<meta property="og:url" content="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./v2/contacto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Aero-CLID Archipiélago S.L.">
+<meta property="og:title" content="Contacto · Aero-CLID Archipiélago">
+<meta property="og:description" content="Formulario de contacto de demostración de un proyecto académico. No envía ni almacena datos. Correo de muestra y ámbito de operación.">
+<meta property="og:image" content="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./v2/assets/img/og-aeroclid.png">
+<link rel="stylesheet" href="css/estilos.css">
+<script>
+/* Tema elegido por la persona, antes de pintar nada: evita el parpadeo. */
+try{var t=window.localStorage.getItem("aeroclid-tema");
+if(t==="claro"||t==="oscuro"){document.documentElement.setAttribute("data-tema",t);}}catch(e){}
+</script>
+<script src="js/guion.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#principal">Saltar al contenido principal</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera__barra">
+      <a class="marca" href="index.html">
+        <img class="marca__logo" src="assets/img/logo-160.png" width="160" height="115"
+             alt="Logotipo de Aero-CLID Archipiélago" fetchpriority="high">
+        <span class="marca__texto">
+          <span class="marca__nombre">Aero-<em>CLID</em></span>
+          <span class="marca__sub">Archipiélago</span>
+        </span>
+      </a>
+<nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__lista" id="nav-lista" role="list"><li><a class="nav__enlace" href="index.html">Inicio</a></li><li><a class="nav__enlace" href="servicios.html">Servicios</a></li><li><a class="nav__enlace" href="tecnologia.html">Tecnología</a></li><li><a class="nav__enlace" href="casos.html">Casos de uso</a></li><li><a class="nav__enlace" href="equipo.html">Equipo</a></li><li><a class="nav__enlace" href="plan-de-empresa.html">Plan de empresa</a></li><li><a class="nav__enlace" href="contacto.html" aria-current="page">Contacto</a></li></ul>
+        <div class="nav__acciones">
+          <button type="button" class="tema" aria-pressed="false"
+                  aria-label="Cambiar al tema oscuro">
+            <svg class="tema__luna" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2z"/></svg>
+            <svg class="tema__sol" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+            <span class="solo-lector">Tema oscuro</span>
+          </button>
+          <button type="button" class="menu-boton" aria-expanded="false"
+                  aria-controls="nav-lista">
+            <span class="menu-boton__barras" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="menu-boton__texto">Menú</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+  <div class="encabezado">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta de navegación"><ol role="list"><li><a href="index.html">Inicio</a></li><li><span aria-current="page">Contacto</span></li></ol></nav>
+      <h1>Contacto</h1>
+      <p class="encabezado__texto">Cuéntanos qué necesitas y preparamos una propuesta de alcance para la Fase 1. El formulario es una demostración: no envía ni guarda nada.</p>
+    </div>
+  </div>
+  <section class="seccion seccion--lisa" id="contacto" aria-labelledby="contacto-t">
+    <div class="contenedor">
+      <div class="contacto__rejilla">
+        <div>
+      <div class="cabeza-seccion">
+        <p class="antetitulo">Escríbenos</p>
+        <h2 id="contacto-t">Formulario de demostración</h2>
+      </div>
+          <div class="nota nota--aviso"><p class="nota__titulo">Importante</p><p>Este formulario forma parte de un proyecto académico: <strong>no envía ni guarda ningún dato</strong>. Al pulsar el botón solo verás un mensaje de confirmación en esta misma página; nada sale de tu navegador. Por favor, no escribas datos personales reales.</p></div>
+      <form id="form-contacto" class="formulario" action="#enviado" method="post">
+        <div class="resumen-errores" id="errores" role="alert" aria-labelledby="errores-t">
+          <p id="errores-t">Revisa estos campos antes de enviar:</p>
+          <ul role="list"></ul>
+        </div>
+        <div class="enviado-ok" id="enviado" role="status">
+          <p>Formulario validado correctamente. <strong>Esto es una demostración
+             académica:</strong> el mensaje no se ha enviado ni se ha almacenado en
+             ningún sitio. No hay servidor, ni base de datos, ni correo detrás de
+             este formulario.</p>
+        </div>
+
+        <div class="campo">
+          <label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name"
+                 aria-describedby="e-nombre" required>
+          <p class="error-campo" id="e-nombre"></p>
+        </div>
+
+        <div class="campo">
+          <label for="entidad">Entidad u organización</label>
+          <input type="text" id="entidad" name="entidad" autocomplete="organization">
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span>
+            <span class="pista">Usa una dirección de ejemplo: no se envía nada.</span>
+          </label>
+          <input type="email" id="correo" name="correo" autocomplete="email"
+                 aria-describedby="e-correo" required>
+          <p class="error-campo" id="e-correo"></p>
+        </div>
+
+        <div class="campo">
+          <label for="tipo">Tipo de cliente <span class="obligatorio" aria-hidden="true">*</span></label>
+          <select id="tipo" name="tipo" aria-describedby="e-tipo" required><option value="">Selecciona una opción</option><option value="Administración pública (B2G)">Administración pública (B2G)</option><option value="Compañía energética">Compañía energética</option><option value="Monte privado o custodia del territorio">Monte privado o custodia del territorio</option><option value="Turismo en interfaz forestal">Turismo en interfaz forestal</option><option value="Contratista ambiental">Contratista ambiental</option><option value="Compañía aseguradora">Compañía aseguradora</option><option value="Centro educativo o de investigación">Centro educativo o de investigación</option><option value="Otro">Otro</option></select>
+          <p class="error-campo" id="e-tipo"></p>
+        </div>
+
+        <div class="campo">
+          <label for="interes">Servicio de interés</label>
+          <select id="interes" name="interes"><option value="">Selecciona una opción</option><option value="Vigilancia aérea preventiva">Vigilancia aérea preventiva</option><option value="Inspección térmica radiométrica de puntos calientes">Inspección térmica radiométrica de puntos calientes</option><option value="Cartografía GIS de masas forestales e infraestructuras">Cartografía GIS de masas forestales e infraestructuras</option><option value="Verificación de fajas de seguridad en tendidos eléctricos">Verificación de fajas de seguridad en tendidos eléctricos</option><option value="Información general sobre el proyecto">Información general sobre el proyecto</option></select>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje <span class="obligatorio" aria-hidden="true">*</span>
+            <span class="pista">Cuéntanos la superficie, el terreno y la ventana
+              horaria. Por favor, no escribas datos personales reales.</span>
+          </label>
+          <textarea id="mensaje" name="mensaje" aria-describedby="e-mensaje" required></textarea>
+          <p class="error-campo" id="e-mensaje"></p>
+        </div>
+
+        <div class="campo">
+          <div class="casilla">
+            <input type="checkbox" id="acepto" name="acepto" aria-describedby="e-acepto" required>
+            <label for="acepto">He leído y entiendo que este formulario es una
+              <strong>demostración académica que no envía ni almacena datos</strong>.
+              <span class="obligatorio" aria-hidden="true">*</span></label>
+          </div>
+          <p class="error-campo" id="e-acepto"></p>
+        </div>
+
+        <p class="formulario__nota"><span class="obligatorio" aria-hidden="true">*</span>
+           Los campos marcados con un asterisco son obligatorios.</p>
+
+        <div class="acciones">
+          <button type="submit" class="boton boton--primario">Enviar (demostración)</button>
+          <button type="reset" class="boton boton--secundario">Limpiar</button>
+        </div>
+      </form>
+        </div>
+        <aside class="contacto__lateral" aria-label="Información de contacto">
+          <div class="tarjeta"><div class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.2" y="5.3" width="17.6" height="13.4" rx="2"/><path d="m3.8 6.5 8.2 6.3 8.2-6.3"/></svg></div><h3>Datos de contacto de muestra</h3><p><strong>contacto@aeroclid.example</strong><br><span style="color:var(--tinta-3)">Correo de muestra</span></p><p><strong>Tenerife, Islas Canarias</strong><br><span style="color:var(--tinta-3)">Ámbito de operación</span></p><p class="sin-margen"><strong>Empresa simulada</strong><br><span style="color:var(--tinta-3)">Proyecto académico del módulo de Empresa e Iniciativa Emprendedora (EMR)</span></p></div><div class="tarjeta"><div class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4.2 2.9 19.8h18.2z"/><path d="M12 9.6v4.6M12 16.8v.1"/></svg></div><h3>Antes de escribir</h3><ul class="lista-check" role="list"><li>La <strong>Fase 1</strong> es el servicio previsto de arranque.</li><li>La <strong>Fase 2</strong> es I+D experimental y <strong>no se puede contratar</strong>.</li><li>Los presupuestos se estudiarían caso a caso: no publicamos tarifas.</li><li>Nada de lo que escribas sale de tu navegador.</li></ul></div><div class="tarjeta"><div class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.3"/><path d="m15.2 8.8-1.8 4.4-4.4 1.8 1.8-4.4z"/></svg></div><h3>Qué pasaría después</h3><ol class="pasos" role="list"><li class="paso"><p class="paso__num" aria-hidden="true">1</p><h4>Lectura del caso</h4><p>Superficie, tipo de terreno y ventana horaria: con eso se sabe si el encargo es de una noche o de varias.</p></li><li class="paso"><p class="paso__num" aria-hidden="true">2</p><h4>Propuesta de alcance</h4><p>Número de pasadas, resolución y entregables, con el precio por jornada del plan como referencia.</p></li><li class="paso"><p class="paso__num" aria-hidden="true">3</p><h4>Vuelo y entrega</h4><p>Parte de vuelo, capas para sistema de información geográfica e informe con la metodología.</p></li></ol></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__cuerpo">
+        <div class="pie__marca">
+          <img src="assets/img/logo-320.png" width="320" height="229" alt="" loading="lazy">
+          <p><strong>«Más vale Aero-CLID volando que bosque quemando»</strong></p>
+          <p>Vigilancia térmica nocturna y cartografía GIS para la prevención de
+             incendios forestales en Canarias.</p>
+          <p class="pie__simulada">Aero-CLID Archipiélago S.L. es una <strong>empresa simulada</strong>
+             creada para un trabajo de clase. No está constituida y no presta
+             servicios reales.</p>
+        </div>
+        <div>
+          <h2>Navegación</h2>
+          <ul role="list"><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="tecnologia.html">Tecnología</a></li><li><a href="casos.html">Casos de uso</a></li><li><a href="equipo.html">Equipo</a></li><li><a href="plan-de-empresa.html">Plan de empresa</a></li><li><a href="contacto.html">Contacto</a></li></ul>
+        </div>
+        <div>
+          <h2>Servicios previstos</h2>
+          <ul role="list"><li><a href="servicios.html#vigilancia">Vigilancia aérea preventiva</a></li><li><a href="servicios.html#termica">Inspección térmica radiométrica</a></li><li><a href="servicios.html#gis">Cartografía GIS</a></li><li><a href="servicios.html#fajas">Fajas de seguridad</a></li><li><a href="servicios.html#fase2">I+D (en investigación)</a></li></ul>
+        </div>
+        <div>
+          <h2>El proyecto</h2>
+          <ul role="list"><li><a href="plan-de-empresa.html">Plan de empresa</a></li><li><a href="normativa.html">Normativa y seguridad</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="casos.html#opiniones">Opiniones simuladas</a></li><li><a href="aviso-legal.html">Aviso legal</a></li></ul>
+        </div>
+        <div>
+          <h2>Contacto de muestra</h2>
+          <ul role="list">
+            <li><a href="mailto:contacto@aeroclid.example">contacto@aeroclid.example</a></li>
+            <li>Tenerife, Islas Canarias</li>
+          </ul>
+          <p class="pie__simulada">Dirección de muestra en el dominio reservado
+             <code>.example</code>: no existe y no recibe correo. El formulario de
+             la web no envía ni guarda nada.</p>
+        </div>
+      </div>
+      <div class="pie__legal">
+        <p>Proyecto académico · CIFP Los Gladiolos · Módulo de Empresa e Iniciativa
+           Emprendedora (EMR).</p>
+        <p>© 2026 Aero-CLID Archipiélago S.L. (simulada) · <a href="aviso-legal.html">Aviso legal</a></p>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="arriba" aria-label="Volver al principio de la página">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+         focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Aero-CLID Archipiélago S.L. — proyecto académico de empresa simulada
+User-agent: *
+Allow: /
+
+Sitemap: https://davidpeb29-ship-it.github.io/aeroclid-archipielago./sitemap.xml
