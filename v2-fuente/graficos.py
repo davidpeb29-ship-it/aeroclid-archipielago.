@@ -256,15 +256,19 @@ def g_umbral():
            esc("%s jornadas exactas, %d jornadas completas"
                % (num(D(str(round(j_eq, 2))), 2), int(j_eq) + 1)),
            esc(euro(D(str(round(v_eq, 2)))))))
-    piezas.append('<text class="g-valor" x="%s" y="%s">%s</text>'
-                  % (f(X(j_eq) + 12), f(Y(v_eq) - 10),
-                     esc("50 jornadas · " + euro(D(str(round(v_eq, 2))))))) 
+    # El rótulo cruza la línea de costes totales, así que lleva halo; y las
+    # jornadas salen del cálculo, no escritas a mano.
+    piezas.append('<text class="g-valor g-halo" x="%s" y="%s" text-anchor="end">%s</text>'
+                  % (f(X(j_eq) - 12), f(Y(v_eq) - 12),
+                     esc("%d jornadas · %s"
+                         % (int(j_eq) + 1, euro(D(str(round(v_eq, 2))))))))
     # jornadas previstas
     piezas.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="var(--acento)" '
                   'stroke-width="1.5" stroke-dasharray="2 4"/>'
                   % (f(X(JORNADAS_PREV)), f(ms), f(X(JORNADAS_PREV)), f(ms + ph)))
-    piezas.append('<text class="g-eje" x="%s" y="%s" fill="var(--acento)">%s</text>'
-                  % (f(X(JORNADAS_PREV) + 6), f(ms + 16), esc("60 previstas")))
+    piezas.append('<text class="g-eje g-halo" x="%s" y="%s" fill="var(--acento)">%s</text>'
+                  % (f(X(JORNADAS_PREV) + 6), f(ms + 16),
+                     esc("%d previstas" % JORNADAS_PREV)))
 
     svg = ('<svg viewBox="0 0 {W} {H}" role="group" aria-label="Umbral de '
            'rentabilidad: ingresos frente a costes según las jornadas vendidas">'
@@ -297,20 +301,32 @@ def g_umbral():
 # --------------------------------------------------------------------------
 def g_cascada():
     SUB, MAS, MENOS = SERIES[0], "var(--bosque)", "var(--brasa)"
+    # Cada paso lleva su nombre completo —que es el que va al título emergente
+    # y a la tabla— y un nombre corto para el eje: girados, los nombres largos
+    # se salían del gráfico por la izquierda.
     pasos = [
-        ("Ingresos de explotación", INGRESOS, "mas", "Previsión de 60 jornadas a %s" % euro(PRECIO_JORNADA, 0)),
-        ("Alquileres y consumibles", -C_ALQUILERES, "menos", "Renting de plataformas y consumibles"),
-        ("Personal y RETA", -C_PERSONAL, "menos", "%s al mes" % euro(C_PERSONAL / 12)),
-        ("Servicios exteriores y seguros", -C_SERVICIOS, "menos", "%s al mes" % euro(C_SERVICIOS / 12)),
-        ("Amortización", -C_AMORTIZA, "menos", "No supone salida de caja"),
-        ("EBIT", EBIT, "sub", "Resultado de explotación"),
-        ("Intereses del préstamo", -INTERESES, "menos", "4,5 %% sobre %s" % euro(PRESTAMO, 0)),
-        ("Resultado antes de impuestos", BAI, "sub", "Base imponible del ejercicio"),
-        ("Impuesto sobre Sociedades", -IMPUESTO, "menos", "Tipo reducido del 15 %"),
-        ("Beneficio neto", BENEFICIO, "sub", "Resultado del año 1"),
+        ("Ingresos de explotación", "Ingresos", INGRESOS, "mas",
+         "Previsión de 60 jornadas a %s" % euro(PRECIO_JORNADA, 0)),
+        ("Alquileres y consumibles", "Alquileres", -C_ALQUILERES, "menos",
+         "Renting de plataformas y consumibles"),
+        ("Personal y RETA", "Personal", -C_PERSONAL, "menos",
+         "%s al mes" % euro(C_PERSONAL / 12)),
+        ("Servicios exteriores y seguros", "Servicios ext.", -C_SERVICIOS, "menos",
+         "%s al mes" % euro(C_SERVICIOS / 12)),
+        ("Amortización", "Amortización", -C_AMORTIZA, "menos",
+         "No supone salida de caja"),
+        ("EBIT", "EBIT", EBIT, "sub", "Resultado de explotación"),
+        ("Intereses del préstamo", "Intereses", -INTERESES, "menos",
+         "4,5 %% sobre %s" % euro(PRESTAMO, 0)),
+        ("Resultado antes de impuestos", "BAI", BAI, "sub",
+         "Base imponible del ejercicio"),
+        ("Impuesto sobre Sociedades", "Impuesto", -IMPUESTO, "menos",
+         "Tipo reducido del 15 %"),
+        ("Beneficio neto", "Beneficio neto", BENEFICIO, "sub",
+         "Resultado del año 1"),
     ]
-    W, H = 760, 420
-    mi, md, ms, mb = 76, 16, 34, 112
+    W, H = 760, 400
+    mi, md, ms, mb = 76, 16, 34, 92
     pw, ph = W - mi - md, H - ms - mb
     vmax = 48000
     n = len(pasos)
@@ -328,7 +344,7 @@ def g_cascada():
                       % (f(mi - 10), f(y + 4), esc(num(D(v), 0) + " €")))
 
     acum = D("0")
-    for i, (nombre, valor, tipo, nota) in enumerate(pasos):
+    for i, (nombre, corto, valor, tipo, nota) in enumerate(pasos):
         cx = mi + paso_w * (i + 0.5)
         x = cx - barra_w / 2
         if tipo == "sub":
@@ -360,7 +376,7 @@ def g_cascada():
         # nombre girado bajo el eje
         piezas.append('<text class="g-nombre" transform="translate(%s %s) rotate(-40)" '
                       'text-anchor="end">%s</text>'
-                      % (f(cx + 4), f(ms + ph + 16), esc(nombre)))
+                      % (f(cx + 4), f(ms + ph + 16), esc(corto)))
 
     piezas.append('<line class="g-base" x1="%s" y1="%s" x2="%s" y2="%s"/>'
                   % (f(mi), f(Y(0)), f(mi + pw), f(Y(0))))
@@ -370,7 +386,7 @@ def g_cascada():
     svg = leyenda([("Ingresos", MAS), ("Gastos", MENOS), ("Resultados", SUB)]) + svg
 
     filas = [(n_, euro(v), ("Resultado" if t == "sub" else ("Ingreso" if v >= 0 else "Gasto")))
-             for n_, v, t, _ in pasos]
+             for n_, _c, v, t, _ in pasos]
     return figura(
         "g-cascada",
         "De los %s de ingresos a los %s de beneficio neto" % (euro(INGRESOS, 0), euro(BENEFICIO)),
@@ -409,7 +425,7 @@ def g_tesoreria():
     piezas.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="var(--tinta-3)" '
                   'stroke-width="1.5" stroke-dasharray="6 4"/>'
                   % (f(mi), f(Y(SALDO_INICIAL)), f(mi + pw), f(Y(SALDO_INICIAL))))
-    piezas.append('<text class="g-eje" x="%s" y="%s">%s</text>'
+    piezas.append('<text class="g-eje g-halo" x="%s" y="%s">%s</text>'
                   % (f(mi + 6), f(Y(SALDO_INICIAL) - 8),
                      esc("Saldo inicial " + euro(SALDO_INICIAL, 0))))
 
@@ -437,9 +453,18 @@ def g_tesoreria():
                           % (fila["jornadas"], euro(fila["flujo"])))))
         piezas.append('<text class="g-eje" x="%s" y="%s" text-anchor="middle">%s</text>'
                       % (f(x), f(ms + ph + 22), esc(fila["mes"][:3])))
-        if esencial:
-            piezas.append('<text class="g-valor" x="%s" y="%s" text-anchor="middle">%s</text>'
-                          % (f(x), f(y - 14), esc(euro(fila["saldo"], 0))))
+        # Solo se rotulan el mes más bajo y el cierre: son los dos datos que
+        # sostienen la conclusión. Enero cae justo sobre la línea del saldo
+        # inicial, así que su cifra se consulta en el globo o en la tabla.
+        if i in (minimo, n - 1):
+            # El cierre lleva la cifra debajo: encima tropieza con el punto
+            # de noviembre, que queda más alto.
+            anclaje = "end" if i == n - 1 else "middle"
+            dx, dy = (0, 24) if i == n - 1 else (0, -14)
+            piezas.append('<text class="g-valor g-halo" x="%s" y="%s" '
+                          'text-anchor="%s">%s</text>'
+                          % (f(x + dx), f(y + dy), anclaje,
+                             esc(euro(fila["saldo"], 0))))
     piezas.append('<line class="g-base" x1="%s" y1="%s" x2="%s" y2="%s"/>'
                   % (f(mi), f(Y(0)), f(mi + pw), f(Y(0))))
     svg = ('<svg viewBox="0 0 {W} {H}" role="group" aria-label="Saldo acumulado '
@@ -492,7 +517,7 @@ def g_flujo():
         cx = mi + paso * (i + 0.5)
         y = Y(v) if v >= 0 else cero
         alto = max(abs(Y(v) - cero), 2.0)
-        color = "var(--bosque)" if v >= 0 else "var(--alarma)"
+        color = "var(--flujo-mas)" if v >= 0 else "var(--flujo-menos)"
         signo = "+" if v >= 0 else "−"
         piezas.append(
             '<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{c}" '
@@ -510,8 +535,8 @@ def g_flujo():
                   % (f(mi), f(cero), f(mi + pw), f(cero)))
     svg = ('<svg viewBox="0 0 {W} {H}" role="group" aria-label="Flujo neto de '
            'tesorería mes a mes">{p}</svg>'.format(W=W, H=H, p="".join(piezas)))
-    svg = leyenda([("Flujo positivo", "var(--bosque)"),
-                   ("Flujo negativo", "var(--alarma)")]) + svg
+    svg = leyenda([("Flujo positivo", "var(--flujo-mas)"),
+                   ("Flujo negativo", "var(--flujo-menos)")]) + svg
     negativos = [x["mes"] for x in filas if x["flujo"] < 0]
     return figura(
         "g-flujo",

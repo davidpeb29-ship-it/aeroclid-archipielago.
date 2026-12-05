@@ -54,6 +54,12 @@
   --serie-1: #257DE0;
   --serie-2: #F47230;
   --serie-3: #00B894;
+  /* Par divergente del gráfico de flujo de caja. No reutiliza --bosque y
+     --alarma: con esos dos, una persona con deuteranopia los distingue con
+     un ΔE de 6,2, por debajo del umbral. Separados también en claridad, el
+     ΔE sube a 19,5. */
+  --flujo-mas:   #2FA06A;
+  --flujo-menos: #901D14;
   --rejilla: #E4E9EF;
   --eje:     #BCC7D3;
 
@@ -137,6 +143,8 @@
     --serie-1: #338CED;
     --serie-2: #E76624;
     --serie-3: #00A888;
+    --flujo-mas:   #59C97F;
+    --flujo-menos: #C9473B;
     --rejilla: #243140;
     --eje:     #40505F;
     --tinta-4:       #6B7F93;
@@ -192,6 +200,8 @@
   --serie-1: #338CED;
   --serie-2: #E76624;
   --serie-3: #00A888;
+  --flujo-mas:   #59C97F;
+  --flujo-menos: #C9473B;
   --rejilla: #243140;
   --eje:     #40505F;
   --tinta-4:       #6B7F93;
@@ -891,6 +901,12 @@ thead th.cifra-celda { text-align: right; }
 .g-base { stroke: var(--borde-fuerte); stroke-width: 1.5; }
 .g-valor { font-family: var(--fuente-datos); font-size: 11px; font-weight: 600; fill: var(--tinta-2); }
 .g-nombre { font-size: 12px; fill: var(--tinta-2); }
+/* Rótulo que cae encima de una línea: se recorta un hueco del color del
+   fondo alrededor de las letras para que se sigan leyendo. */
+.g-halo {
+  paint-order: stroke; stroke: var(--superficie); stroke-width: 4px;
+  stroke-linejoin: round;
+}
 
 /* ---------------------------------------------------------------------------
    18. Formularios
