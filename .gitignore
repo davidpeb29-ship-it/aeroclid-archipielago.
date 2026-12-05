@@ -2,3 +2,7 @@
 # versionan ni se publican, porque contienen el apartado 13 y datos personales.
 INFORME_AERO-CLID_sin_contacto.md
 PROMPT_WEB_AERO-CLID.md
+
+# Caché de Python del generador de la versión 2.
+__pycache__/
+*.pyc

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davidpeb29-ship-it.github.io/aeroclid-archipielago./v2/sitemap.xml

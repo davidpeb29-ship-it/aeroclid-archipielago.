@@ -9,7 +9,30 @@ como apoyo para defender el plan de empresa en clase.
 
 ---
 
-## 1. Qué hay en el repositorio
+## 0. Dos versiones de la web
+
+El repositorio contiene **dos sitios completos e independientes**:
+
+| | Dónde está | Dirección publicada |
+| --- | --- | --- |
+| **Versión 1** (la original) | la raíz del repositorio | `…github.io/aeroclid-archipielago./` |
+| **Versión 2** (rehecha desde cero) | la carpeta `v2/` | `…github.io/aeroclid-archipielago./v2/` |
+
+La versión 2 no toca ni un archivo de la versión 1. Es más grande: once
+páginas en lugar de siete, con páginas nuevas de **tecnología y flota**,
+**casos de uso y nueve opiniones simuladas**, **normativa y seguridad** y
+**preguntas frecuentes**; ocho gráficos propios en SVG con su tabla de datos;
+y un diseño distinto, con tema claro y oscuro de verdad.
+
+El programa que genera la versión 2 está en `v2-fuente/`, con sus
+instrucciones y sus dos auditorías. Ver `v2-fuente/README.md`.
+
+Las dos versiones dicen lo mismo en las cifras, porque las dos salen del mismo
+plan de empresa.
+
+---
+
+## 1. Qué hay en el repositorio (versión 1)
 
 ```
 index.html             Portada: hero, problema, propuesta diferencial, fases, público, cifras
