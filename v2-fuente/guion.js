@@ -12,6 +12,30 @@
      un instante los controles en su version sin JavaScript. */
   document.documentElement.classList.remove("sin-js");
 
+  /* El desplazamiento suave se enciende cuando la página ya ha cargado y
+     después de haber colocado el ancla de golpe. El navegador aplaza el salto
+     del fragmento hasta que la página está lista, así que sin esto abrir
+     plan-de-empresa.html#ap7 obliga a ver pasar diez mil píxeles de página
+     antes de llegar al apartado. */
+  if (window.addEventListener) {
+    window.addEventListener("load", function () {
+      var destino = window.location.hash
+        ? document.getElementById(window.location.hash.slice(1)) : null;
+      if (destino && destino.scrollIntoView) {
+        try { destino.scrollIntoView({ behavior: "instant", block: "start" }); }
+        catch (e) { destino.scrollIntoView(true); }
+      }
+      var enciende = function () {
+        document.documentElement.classList.add("desplaza-suave");
+      };
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(enciende);
+        });
+      } else { enciende(); }
+    });
+  }
+
   /* --- utilidades ------------------------------------------------------- */
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) {
@@ -37,6 +61,12 @@
         num: function (v) {
           var s = n.format(Math.abs(v));
           return v < 0 ? "\u2212" + s : s;
+        },
+        /* Valor para escribir dentro de un campo editable: sin símbolo y con
+           dos decimales solo cuando los tiene, para que 27107,5 se lea
+           27.107,50 y 750 se lea 750. */
+        campo: function (v) {
+          return (v % 1 === 0 ? n : e).format(v);
         }
       };
     } catch (err) {
@@ -48,10 +78,23 @@
         num: function (v) {
           var s = String(Math.round(Math.abs(v)));
           return v < 0 ? "\u2212" + s : s;
+        },
+        campo: function (v) {
+          return v % 1 === 0 ? String(v) : v.toFixed(2).replace(".", ",");
         }
       };
     }
   }());
+
+  /* Lee una cifra escrita a la española: el punto separa millares y la coma
+     marca los decimales. Admite también el punto decimal, porque es lo que
+     sale de un teclado numérico. */
+  function aNumero(txt) {
+    var t = String(txt).replace(/[\s\u00a0€]/g, "");
+    if (t.indexOf(",") >= 0) { t = t.replace(/\./g, "").replace(",", "."); }
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) { t = t.replace(/\./g, ""); }
+    return parseFloat(t);
+  }
 
   function guarda(clave, valor) {
     try { window.localStorage.setItem(clave, valor); } catch (e) { /* modo privado */ }
@@ -324,7 +367,7 @@
     }
     function valor(n) {
       var c = campos[n];
-      var v = limita(c, parseFloat(String(c.numero.value).replace(",", ".")));
+      var v = limita(c, aNumero(c.numero.value));
       return v === null ? +c.rango.value : v;
     }
     function calcula() {
@@ -392,20 +435,21 @@
     Object.keys(campos).forEach(function (n) {
       var c = campos[n];
       on(c.rango, "input", function () {
-        c.numero.value = c.rango.value;
-        c.numero.setCustomValidity("");
+        c.numero.value = fmt.campo(+c.rango.value);
         calcula();
       });
       on(c.numero, "input", function () {
-        var v = limita(c, parseFloat(String(c.numero.value).replace(",", ".")));
+        var v = limita(c, aNumero(c.numero.value));
         if (v !== null) { c.rango.value = v; }
         calcula();
       });
-      // Al salir del campo, se normaliza al valor realmente usado.
+      // Al salir del campo, se normaliza al valor realmente usado y se
+      // reescribe con el formato español.
       on(c.numero, "change", function () {
-        var v = limita(c, parseFloat(String(c.numero.value).replace(",", ".")));
-        c.numero.value = v === null ? c.rango.value : v;
-        c.rango.value = c.numero.value;
+        var v = limita(c, aNumero(c.numero.value));
+        if (v === null) { v = +c.rango.value; }
+        c.numero.value = fmt.campo(v);
+        c.rango.value = v;
         calcula();
       });
     });
@@ -415,7 +459,7 @@
       Object.keys(campos).forEach(function (n) {
         var c = campos[n];
         var d = c.numero.getAttribute("data-inicial");
-        if (d !== null) { c.numero.value = d; c.rango.value = d; }
+        if (d !== null) { c.numero.value = fmt.campo(+d); c.rango.value = d; }
       });
       calcula();
     });

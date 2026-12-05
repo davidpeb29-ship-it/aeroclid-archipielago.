@@ -210,11 +210,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
+  /* El desplazamiento suave se activa desde el guion cuando la página ya está
+     cargada. Si estuviera puesto desde el principio, abrir un enlace con
+     ancla —por ejemplo plan-de-empresa.html#ap7— obligaría a ver pasar
+     veintiocho mil píxeles de página antes de llegar al apartado. */
   scroll-padding-top: calc(var(--cabecera-alto) + 20px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+html.desplaza-suave { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -302,6 +307,9 @@ code {
 main { flex: 1 0 auto; }
 
 .seccion { padding-block: clamp(44px, 6vw, 84px); }
+/* Una franja que solo lleva una fila de atajos no necesita el aire de una
+   sección completa. */
+.seccion--tira { padding-block: clamp(18px, 2.4vw, 28px); }
 .seccion--plana   { background: var(--plano); }
 .seccion--lisa    { background: var(--superficie); }
 .seccion--alterna { background: var(--superficie-2); }
@@ -957,15 +965,17 @@ legend { padding: 0 8px; font-weight: 700; font-size: .95rem; color: var(--tinta
 }
 .control__entradas { display: flex; align-items: center; gap: 14px; }
 .control__entradas input[type="range"] { flex: 1 1 auto; min-width: 0; }
-.control__entradas input[type="number"] {
-  flex: 0 0 124px; width: 124px; min-width: 0; text-align: right;
+/* El campo editable es de texto, no numérico, para poder mostrar la cifra a
+   la española —27.107,50— sin que el navegador la dé por inválida. */
+.control__entradas input[type="text"] {
+  flex: 0 0 132px; width: 132px; min-width: 0; text-align: right;
   font-family: var(--fuente-datos); font-variant-numeric: tabular-nums;
   font-size: .95rem; padding-inline: 10px;
 }
 @media (max-width: 420px) {
   .control__entradas { flex-wrap: wrap; }
   .control__entradas input[type="range"] { flex: 1 1 100%; }
-  .control__entradas input[type="number"] { flex: 1 1 auto; width: auto; }
+  .control__entradas input[type="text"] { flex: 1 1 auto; width: auto; }
 }
 input[type="range"] {
   -webkit-appearance: none; appearance: none; background: transparent;
@@ -1194,7 +1204,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
-  html { scroll-behavior: auto; }
+  html, html.desplaza-suave { scroll-behavior: auto; }
   .arriba:hover, .tarjeta:hover, .boton:hover { transform: none; }
 }
 

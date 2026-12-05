@@ -702,8 +702,13 @@ def simulador():
     ]
     html = []
     for clave, etiqueta, mini, maxi, paso, inicial, unidad, pista in controles:
-        # El atributo value de un input numérico usa punto decimal y no lleva
-        # separador de millares: con "27.108" el navegador lo daría por inválido.
+        # El atributo value de un campo numérico usa punto decimal y no lleva
+        # separador de millares: con "27.108" el navegador lo daría por
+        # inválido, y con "27107.5" se vería un punto decimal inglés. Por eso
+        # el campo editable es de texto y muestra la cifra a la española
+        # —27.107,50—, mientras el deslizador conserva su valor numérico y su
+        # paso, que es lo que hace cómodo arrastrarlo y moverlo con el teclado.
+        # El guion acepta las dos escrituras al teclear.
         v = ("%s" % inicial).rstrip("0").rstrip(".") if "." in str(inicial) else str(inicial)
         html.append("""<div class="control">
             <div class="control__fila">
@@ -713,13 +718,14 @@ def simulador():
             <div class="control__entradas">
               <input type="range" id="r-{k}" min="{mi}" max="{ma}" step="{p}"
                      value="{v}" aria-labelledby="et-{k}" aria-describedby="pista-{k}">
-              <input type="number" id="n-{k}" min="{mi}" max="{ma}" step="{p}"
-                     value="{v}" data-inicial="{v}" inputmode="numeric"
+              <input type="text" id="n-{k}" value="{vf}" data-inicial="{v}"
+                     inputmode="decimal" autocomplete="off" spellcheck="false"
                      aria-describedby="pista-{k}">
             </div>
-            <div class="control__extremos"><span>{mi}</span><span>{ma}</span></div>
+            <div class="control__extremos"><span>{mif}</span><span>{maf}</span></div>
             <p class="control__pista" id="pista-{k}">{pista}</p>
           </div>""".format(k=clave, et=esc(etiqueta), u=esc(unidad), mi=mini, ma=maxi,
+                           mif=num(mini), maf=num(maxi), vf=euro(inicial, 2 if inicial % 1 else 0, False),
                            p=paso, v=v, pista=pista))
     return rellena("""      <div class="simulador" id="simulador">
         <div class="simulador__rejilla">

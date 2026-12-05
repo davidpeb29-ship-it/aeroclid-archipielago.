@@ -14,7 +14,7 @@ def construye():
     indice = "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t))
                      for t, i, _ in BLOQUES)
     partes.append(seccion(
-        "indice-faq", "plana",
+        "indice-faq", "plana seccion--tira",
         '      <h2 id="indice-faq-t" class="solo-lector">Índice de bloques</h2>\n'
         '      <ul class="fichas-indice" role="list">%s</ul>' % indice))
 

@@ -253,6 +253,31 @@ async function bloque5(browser) {
     const recorte = await page.inputValue('#n-jornadas');
     if (recorte !== '150') F(`simulador: no recorta al máximo (${recorte})`);
 
+    // los campos se escriben y se leen a la española
+    await page.click('#s-reiniciar');
+    await page.waitForTimeout(80);
+    const sinDuro = (t) => t.replace(/\u00a0/g, ' ');
+    const inicialFijos = await page.inputValue('#n-fijos');
+    if (inicialFijos !== '27.107,50') {
+      F(`simulador: los costes fijos deberían mostrarse como 27.107,50 y ponen "${inicialFijos}"`);
+    }
+    await page.fill('#n-precio', '1.200');
+    await page.dispatchEvent('#n-precio', 'input');
+    await page.waitForTimeout(60);
+    const mil = await leer();
+    if (sinDuro(mil.ing) !== '72.000,00 €') {
+      F('simulador: "1.200" con punto de millar mal leído, ingresos ' + mil.ing);
+    }
+    await page.fill('#n-fijos', '30.000,50');
+    await page.dispatchEvent('#n-fijos', 'change');
+    await page.waitForTimeout(60);
+    const coma = await page.inputValue('#n-fijos');
+    if (coma !== '30.000,50') F(`simulador: "30.000,50" se normaliza mal a "${coma}"`);
+    const trasComa = await leer();
+    if (sinDuro(trasComa.euros) !== '36.000,60 €') {
+      F('simulador: decimales con coma mal leídos, facturación ' + trasComa.euros);
+    }
+
     // restablecer
     await page.click('#s-reiniciar');
     await page.waitForTimeout(80);
