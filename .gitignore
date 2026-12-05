@@ -6,3 +6,6 @@ PROMPT_WEB_AERO-CLID.md
 # Caché de Python del generador de la versión 2.
 __pycache__/
 *.pyc
+
+# Capturas que genera "navegar.js --capturas": son material de trabajo.
+v2-fuente/pruebas/tomas/

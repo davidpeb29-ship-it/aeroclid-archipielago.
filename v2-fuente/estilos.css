@@ -375,7 +375,13 @@ main { flex: 1 0 auto; }
   min-height: var(--cabecera-alto);
 }
 .marca { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; flex: none; }
-.marca__logo { width: 42px; height: 30px; object-fit: contain; flex: none; }
+/* El logotipo trae fondo blanco propio: con el tema oscuro se vería un
+   recuadro recortado, así que se presenta como una placa con esquinas
+   redondeadas, igual que en el pie. */
+.marca__logo {
+  width: 46px; height: 33px; object-fit: contain; flex: none;
+  background: #FFFFFF; border-radius: 7px; padding: 2px 3px;
+}
 .marca__texto { display: flex; flex-direction: column; line-height: 1.08; }
 .marca__nombre {
   font-family: var(--fuente-titulo); font-weight: 700;
@@ -439,7 +445,7 @@ main { flex: 1 0 auto; }
   .contenedor { padding-inline: 14px; }
   .cabecera__barra { gap: 8px; }
   .marca { gap: 8px; }
-  .marca__logo { width: 34px; height: 25px; }
+  .marca__logo { width: 38px; height: 27px; }
   .marca__nombre { font-size: 1rem; }
   .marca__sub { font-size: .62rem; letter-spacing: .1em; }
   .menu-boton { padding: 9px 11px; }
@@ -693,6 +699,11 @@ caption {
 caption .caption-nota {
   display: block; font-weight: 400; font-size: .85rem;
   color: var(--tinta-3); margin-top: .3em; max-width: 86ch;
+}
+/* Matiz que acompaña al contenido de una celda, en su propio renglón. */
+.celda-nota {
+  display: block; font-weight: 400; font-size: .85rem;
+  color: var(--tinta-3); margin-top: .25em;
 }
 thead th {
   background: var(--superficie-3); color: var(--tinta);

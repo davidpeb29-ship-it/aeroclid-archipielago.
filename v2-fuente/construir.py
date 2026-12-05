@@ -122,17 +122,24 @@ def imagenes(destino: str) -> None:
     carpeta = os.path.join(destino, "assets", "img")
     os.makedirs(carpeta, exist_ok=True)
     original = Image.open(LOGO_ORIGEN).convert("RGBA")
-    for ancho, nombre in ((1200, "logo.png"), (640, "logo-640.png"),
-                          (320, "logo-320.png"), (160, "logo-160.png")):
+    # El logotipo es una imagen con degradados: reducirla a 256 colores deja
+    # el resultado indistinguible a la vista y la web entera pasa de dos
+    # megas a menos de setecientos kilobytes. Se guardan solo los tamaños que
+    # las páginas usan de verdad.
+    for ancho, nombre in ((640, "logo-640.png"), (320, "logo-320.png"),
+                          (160, "logo-160.png")):
         alto = max(1, round(original.height * ancho / original.width))
-        original.resize((ancho, alto), Image.LANCZOS).save(
+        chico = original.resize((ancho, alto), Image.LANCZOS).convert("RGB")
+        chico.quantize(colors=256, method=Image.MEDIANCUT,
+                       dither=Image.FLOYDSTEINBERG).save(
             os.path.join(carpeta, nombre), optimize=True)
     # Favicon cuadrado sobre fondo claro, centrado.
     ico = Image.new("RGBA", (256, 256), (255, 255, 255, 255))
     peq = original.resize((236, max(1, round(original.height * 236 / original.width))),
                           Image.LANCZOS)
     ico.alpha_composite(peq, (10, (256 - peq.height) // 2))
-    ico.convert("RGB").save(os.path.join(carpeta, "favicon.png"), optimize=True)
+    ico.convert("RGB").quantize(colors=128, method=Image.MEDIANCUT).save(
+        os.path.join(carpeta, "favicon.png"), optimize=True)
     # Imagen para compartir: 1200 × 630 sobre el azul de la portada. Lleva el
     # aviso de empresa simulada, porque al compartir el enlace muchas veces
     # solo se ve esta tarjeta.
@@ -143,7 +150,9 @@ def imagenes(destino: str) -> None:
         Image.LANCZOS)
     og.paste(logo_og, ((1200 - ancho_og) // 2, 54), logo_og)
     _rotula_og(og, logo_og.height + 86)
-    og.save(os.path.join(destino, "assets", "img", "og-aeroclid.png"), optimize=True)
+    og.quantize(colors=256, method=Image.MEDIANCUT,
+                dither=Image.FLOYDSTEINBERG).save(
+        os.path.join(destino, "assets", "img", "og-aeroclid.png"), optimize=True)
 
 
 # Tipos de letra que suelen estar instalados; si no hay ninguno, la tarjeta se

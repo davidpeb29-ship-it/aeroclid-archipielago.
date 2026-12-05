@@ -94,7 +94,7 @@ def _organigrama():
 def _polivalencia():
     filas = []
     for funcion, resp, sust, pie in POLIVALENCIA:
-        extra = ('<span class="caption-nota" style="margin-top:.2em">%s</span>' % esc(pie)) if pie else ""
+        extra = ('<span class="celda-nota">%s</span>' % esc(pie)) if pie else ""
         filas.append((esc(funcion), esc(resp), esc(sust) + extra))
     return seccion("polivalencia", "lisa",
                    cabeza("polivalencia", "Continuidad operativa",
