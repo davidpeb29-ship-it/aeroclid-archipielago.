@@ -224,7 +224,7 @@ if(t==="claro"||t==="oscuro"){{document.documentElement.setAttribute("data-tema"
 </head>
 <body>
 {cabecera}
-  <main id="principal">
+  <main id="principal" tabindex="-1">
 {cuerpo}
   </main>
 {pie}

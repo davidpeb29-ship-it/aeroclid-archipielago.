@@ -59,7 +59,7 @@ if(t==="claro"||t==="oscuro"){document.documentElement.setAttribute("data-tema",
       </nav>
     </div>
   </header>
-  <main id="principal">
+  <main id="principal" tabindex="-1">
   <div class="portada">
     <div class="contenedor">
       <div class="portada__rejilla">
@@ -171,7 +171,7 @@ if(t==="claro"||t==="oscuro"){document.documentElement.setAttribute("data-tema",
     <p class="figura__sub">Inversiones a más de un año, gastos del primer ejercicio y colchón de tesorería</p>
   </figcaption>
   <ul class="leyenda" role="list"><li><i style="background:var(--serie-1)"></i>Inversiones iniciales</li><li><i style="background:var(--serie-2)"></i>Gastos iniciales</li><li><i style="background:var(--serie-3)"></i>Fondo de maniobra</li></ul>
-  <div class="figura__lienzo" style="--lienzo-min:560px">
+  <div class="figura__lienzo" tabindex="0" role="region" aria-label="Necesidad total de capital inicial: 17.500 € (gráfico desplazable)" style="--lienzo-min:560px">
 <svg viewBox="0 0 760 200" role="group" aria-label="Reparto de la necesidad total de capital inicial de 17.500 €"><rect x="20" y="58" width="162.57" height="46" rx="3" fill="var(--serie-1)" data-rotulo="Inversiones iniciales" data-valor="4.000 €" data-extra="22,86 % del total · Equipos, software GIS, marca y equipamiento de campo"><title>Inversiones iniciales: 4.000 €</title></rect><text class="g-nombre" x="102.29" y="42" text-anchor="middle">Inversiones iniciales</text><text class="g-valor" x="102.29" y="130" text-anchor="middle">4.000 €</text><text class="g-eje" x="102.29" y="148" text-anchor="middle">22,9 %</text><rect x="184.57" y="58" width="327.14" height="46" rx="3" fill="var(--serie-2)" data-rotulo="Gastos iniciales" data-valor="8.000 €" data-extra="45,71 % del total · Constitución, seguros, publicidad, consultoría, renting y suministros"><title>Gastos iniciales: 8.000 €</title></rect><text class="g-nombre" x="349.14" y="42" text-anchor="middle">Gastos iniciales</text><text class="g-valor" x="349.14" y="130" text-anchor="middle">8.000 €</text><text class="g-eje" x="349.14" y="148" text-anchor="middle">45,7 %</text><rect x="513.71" y="58" width="226.29" height="46" rx="3" fill="var(--serie-3)" data-rotulo="Fondo de maniobra" data-valor="5.500 €" data-extra="31,43 % del total · Colchón de tesorería para los retrasos de cobro"><title>Fondo de maniobra: 5.500 €</title></rect><text class="g-nombre" x="626.86" y="42" text-anchor="middle">Fondo de maniobra</text><text class="g-valor" x="626.86" y="130" text-anchor="middle">5.500 €</text><text class="g-eje" x="626.86" y="148" text-anchor="middle">31,4 %</text><line class="g-base" x1="20" y1="112" x2="740" y2="112"/><text class="g-eje" x="20" y="194">0 €</text><text class="g-eje" x="740" y="194" text-anchor="end">17.500 €</text></svg>
   </div>
   <p class="figura__pie">Previsión académica del plan de empresa. Las tres partidas suman la necesidad total: 4.000 € + 8.000 € + 5.500 € = 17.500 €.</p>

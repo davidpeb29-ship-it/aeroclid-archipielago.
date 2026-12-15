@@ -307,6 +307,10 @@ code {
   text-decoration: none; transition: top var(--t-rapida);
 }
 .salto:focus { top: 12px; color: var(--tinta-sobre); }
+/* El destino del enlace de salto lleva tabindex="-1" para que el foco
+   viaje con el salto. No se le dibuja anillo: el contenido no es un
+   control y el propio desplazamiento ya avisa de que se ha saltado. */
+#principal:focus { outline: none; }
 
 .contenedor {
   width: 100%; max-width: var(--ancho);
@@ -701,6 +705,9 @@ main { flex: 1 0 auto; }
   background: var(--superficie); margin-bottom: .6em;
 }
 .tabla-envoltorio:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+/* Un correo o una dirección larga no deben ensanchar su tarjeta:
+   en pantallas muy estrechas se parten en lugar de desbordar. */
+.tarjeta a, .tarjeta strong, .tarjeta code { overflow-wrap: anywhere; }
 table { width: 100%; border-collapse: collapse; font-size: .93rem; }
 caption {
   caption-side: top; text-align: left; padding: 16px 18px 12px;
@@ -1332,6 +1339,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
    por debajo de lo legible. La tabla desplegable da el mismo dato sin scroll. */
 .figura__lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
 .figura__lienzo > svg { min-width: var(--lienzo-min, 0px); }
+.figura__lienzo:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 .figura__datos { margin-top: 16px; }
 .figura__datos summary { padding: 12px 16px; font-size: .9rem; }
 .figura__datos .tabla-envoltorio { margin-bottom: 0; }

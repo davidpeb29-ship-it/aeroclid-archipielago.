@@ -59,7 +59,7 @@ def figura(id_, titulo, subtitulo, svg, pie, tabla, alto_min=None):
     <p class="figura__sub">{sub}</p>
   </figcaption>
   {ley}
-  <div class="figura__lienzo"{minw}>
+  <div class="figura__lienzo" tabindex="0" role="region" aria-label="{titulo} (gráfico desplazable)"{minw}>
 {svg}
   </div>
   <p class="figura__pie">{pie}</p>
