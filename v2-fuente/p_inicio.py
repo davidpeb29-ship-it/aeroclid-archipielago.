@@ -263,6 +263,5 @@ def construye():
     return documento(
         "Aero-CLID Archipiélago · Vigilancia térmica y cartografía GIS en Canarias",
         "Proyecto académico de empresa simulada: vigilancia aérea nocturna con "
-        "sensores térmicos radiométricos y cartografía GIS para la prevención de "
-        "incendios forestales en Canarias.",
+        "sensores térmicos radiométricos para prevenir incendios en Canarias.",
         cuerpo, "index.html")

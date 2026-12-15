@@ -231,7 +231,6 @@ def construye():
         _fase1(), _flujo(), _modalidades(), _fase2(), _limites(), _cierre()])
     return documento(
         "Servicios · Aero-CLID Archipiélago",
-        "Vigilancia aérea preventiva, inspección térmica radiométrica, cartografía "
-        "GIS y verificación de fajas de seguridad. Modalidades de precio y línea de "
-        "I+D en investigación.",
+        "Vigilancia aérea preventiva, termografía radiométrica, cartografía GIS "
+        "y fajas de seguridad. Modalidades de precio y línea de I+D.",
         cuerpo, "servicios.html")
