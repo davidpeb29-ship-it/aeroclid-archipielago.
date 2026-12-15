@@ -292,11 +292,6 @@ code {
 ::selection { background: var(--acento); color: var(--tinta-sobre); }
 
 .cifra { font-family: var(--fuente-datos); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.solo-lectores {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
-}
-
 /* ---------------------------------------------------------------------------
    4. Enlace de salto y estructura
    --------------------------------------------------------------------------- */
@@ -1405,15 +1400,20 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
   font-family: var(--fuente-titulo); font-size: 2.6rem; font-weight: 700;
   line-height: 1; opacity: .16;
 }
-.cuadrante h4 { margin-bottom: .7em; padding-right: 2.2em; }
+.cuadrante h3 {
+  /* Sube a h3 por jerarquía, pero se ve igual que antes. */
+  font-size: 1.07rem; font-family: var(--fuente-cuerpo); font-weight: 700;
+  letter-spacing: -.004em;
+  margin-bottom: .7em; padding-right: 2.2em;
+}
 .cuadrante--alarma { border-top-color: var(--alarma); }
-.cuadrante--alarma .cuadrante__letra, .cuadrante--alarma h4 { color: var(--alarma-fuerte); }
+.cuadrante--alarma .cuadrante__letra, .cuadrante--alarma h3 { color: var(--alarma-fuerte); }
 .cuadrante--brasa { border-top-color: var(--brasa); }
-.cuadrante--brasa .cuadrante__letra, .cuadrante--brasa h4 { color: var(--brasa-fuerte); }
+.cuadrante--brasa .cuadrante__letra, .cuadrante--brasa h3 { color: var(--brasa-fuerte); }
 .cuadrante--bosque { border-top-color: var(--bosque); }
-.cuadrante--bosque .cuadrante__letra, .cuadrante--bosque h4 { color: var(--bosque-fuerte); }
+.cuadrante--bosque .cuadrante__letra, .cuadrante--bosque h3 { color: var(--bosque-fuerte); }
 .cuadrante--acento { border-top-color: var(--acento); }
-.cuadrante--acento .cuadrante__letra, .cuadrante--acento h4 { color: var(--acento-fuerte); }
+.cuadrante--acento .cuadrante__letra, .cuadrante--acento h3 { color: var(--acento-fuerte); }
 
 /* Muestras de color corporativo */
 .muestras { list-style: none; padding: 0; margin: 0 0 1.4em;

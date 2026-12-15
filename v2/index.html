@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aero-CLID Archipiélago · Vigilancia térmica y cartografía GIS en Canarias</title>
+<title>Aero-CLID Archipiélago · Vigilancia térmica y GIS en Canarias</title>
 <meta name="description" content="Proyecto académico de empresa simulada: vigilancia aérea nocturna con sensores térmicos radiométricos para prevenir incendios en Canarias.">
 <meta name="author" content="Aero-CLID Archipiélago S.L.">
 <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Aero-CLID Archipiélago S.L.">
-<meta property="og:title" content="Aero-CLID Archipiélago · Vigilancia térmica y cartografía GIS en Canarias">
+<meta property="og:title" content="Aero-CLID Archipiélago · Vigilancia térmica y GIS en Canarias">
 <meta property="og:description" content="Proyecto académico de empresa simulada: vigilancia aérea nocturna con sensores térmicos radiométricos para prevenir incendios en Canarias.">
 <meta property="og:image" content="https://davidpeb29-ship-it.github.io/aeroclid-archipielago./v2/assets/img/og-aeroclid.png">
 <link rel="stylesheet" href="css/estilos.css">
@@ -50,8 +50,11 @@ if(t==="claro"||t==="oscuro"){document.documentElement.setAttribute("data-tema",
                  stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
             <span class="solo-lector">Tema oscuro</span>
           </button>
-          <button type="button" class="menu-boton" aria-expanded="false"
-                  aria-controls="nav-lista">
+          <!-- El rótulo se oculta por CSS en pantallas estrechas, así que el nombre
+               accesible va en aria-label: si no, el botón se anuncia solo como
+               «botón». Dice lo mismo que el texto visible. -->
+          <button type="button" class="menu-boton" aria-label="Menú"
+                  aria-expanded="false" aria-controls="nav-lista">
             <span class="menu-boton__barras" aria-hidden="true"><span></span><span></span><span></span></span>
             <span class="menu-boton__texto">Menú</span>
           </button>

@@ -410,8 +410,10 @@ def ap5():
 
     def cuadrantes(items):
         return "".join(
+            # h3 y no h4: con JavaScript el rótulo del panel no es un encabezado
+            # (lo hace la pestaña), así que estos cuelgan directamente del h2.
             '<div class="cuadrante cuadrante--%s"><p class="cuadrante__letra" '
-            'aria-hidden="true">%s</p><h4>%s</h4>%s</div>'
+            'aria-hidden="true">%s</p><h3>%s</h3>%s</div>'
             % (v, l, esc(t), lista(p, "lista-simple"))
             for l, t, v, p in items)
 
@@ -428,12 +430,12 @@ def ap5():
         </div>
         <div class="rejilla rejilla--2 dafo" id="p-dafo" role="tabpanel"
              aria-labelledby="t-dafo" data-panel>
-          <h3 class="panel__titulo">DAFO · diagnóstico</h3>
+          <p class="panel__titulo">DAFO · diagnóstico</p>
           [[dafo]]
         </div>
         <div class="rejilla rejilla--2 dafo" id="p-came" role="tabpanel"
              aria-labelledby="t-came" data-panel hidden>
-          <h3 class="panel__titulo">CAME · plan de acción</h3>
+          <p class="panel__titulo">CAME · plan de acción</p>
           [[came]]
         </div>
 """, dafo=cuadrantes(dafo), came=cuadrantes(came)))

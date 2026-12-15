@@ -261,7 +261,7 @@ def construye():
     cuerpo = "\n".join([portada(), _problema(), _propuesta(), _fases(), _flujo(),
                         _publico(), _numeros(), _opiniones(), _preguntas(), _cierre()])
     return documento(
-        "Aero-CLID Archipiélago · Vigilancia térmica y cartografía GIS en Canarias",
+        "Aero-CLID Archipiélago · Vigilancia térmica y GIS en Canarias",
         "Proyecto académico de empresa simulada: vigilancia aérea nocturna con "
         "sensores térmicos radiométricos para prevenir incendios en Canarias.",
         cuerpo, "index.html")

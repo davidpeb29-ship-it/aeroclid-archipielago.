@@ -189,6 +189,8 @@ def _rotula_og(og, y) -> None:
 
 def escribe(ruta: str, texto: str) -> None:
     os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
+    # Sin espacios al final de línea: los deja el formateo de las plantillas.
+    texto = "\n".join(l.rstrip() for l in texto.split("\n"))
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(texto)
 
